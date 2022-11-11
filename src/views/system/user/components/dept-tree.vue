@@ -29,24 +29,21 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref} from "vue";
-import {DeptTreeData, getDeptTreeSelect} from "@/api/system/user";
-import {Message} from "@arco-design/web-vue";
-import useLoading from "@/hooks/loading";
+    import {computed, ref} from "vue";
+    import {DeptTreeData, getDeptTreeSelect} from "@/api/system/user";
+    import useLoading from "@/hooks/loading";
 
-const deptOptions = ref<DeptTreeData[]>([]);
-const searchKey = ref("");
-const {loading, setLoading} = useLoading(true);
-const emit = defineEmits(["select"]);
+    const deptOptions = ref<DeptTreeData[]>([]);
+    const searchKey = ref("");
+    const {loading, setLoading} = useLoading(true);
+    const emit = defineEmits(["select"]);
 
-// 获取部门树
-const fetchDeptData = async () => {
-  setLoading(true);
-  try {
+    // 获取部门树
+    const fetchDeptData = async () => {
+        setLoading(true);
+        try {
     const {data} = await getDeptTreeSelect();
     deptOptions.value = data;
-  } catch (err: any) {
-    Message.error(err);
   } finally {
     setLoading(false);
   }
@@ -67,7 +64,6 @@ const getExpandedKeys = computed(() => {
   return result;
 });
 
-
 function searchData(keyword: string) {
   const loop = (data: DeptTreeData[]) => {
     const result: DeptTreeData[] = [];
@@ -86,7 +82,6 @@ function searchData(keyword: string) {
     });
     return result;
   };
-
   return loop(deptOptions.value);
 }
 

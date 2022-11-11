@@ -12,16 +12,26 @@ const SYSTEM: AppRouteRecordRaw = {
     order: 1,
   },
   children: [
-    {
-      path: 'user',
-      name: 'User',
-      component: () => import('@/views/system/user/index.vue'),
-      meta: {
-        locale: 'menu.system.user',
-        requiresAuth: true,
-        roles: ['admin'],
+      {
+          path: 'user',
+          name: 'User',
+          component: () => import('@/views/system/user/index.vue'),
+          meta: {
+              locale: 'menu.system.user',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
       },
-    },
+      {
+          path: 'role',
+          name: 'Role',
+          component: () => import('@/views/system/role/index.vue'),
+          meta: {
+              locale: 'menu.system.role',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
   ],
 };
 

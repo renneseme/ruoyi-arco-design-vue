@@ -3,6 +3,10 @@ import axios from 'axios';
 import {Message, Modal} from '@arco-design/web-vue';
 import {useUserStore} from '@/store';
 import {getToken} from '@/utils/auth';
+import {blobValidate, tansParams} from "@/utils/ruoyi";
+// @ts-ignore
+import {saveAs} from "file-saver";
+import errorCode from "@/utils/error-code";
 
 export interface HttpResponse<T = unknown> {
     msg: string;
@@ -45,18 +49,26 @@ service.interceptors.request.use(
 );
 // add response interceptors
 service.interceptors.response.use(
-    (response: AxiosResponse<HttpResponse>) => {
-        const res = response.data as HttpResponse;
+    (res: AxiosResponse<HttpResponse>) => {
+        // 未设置状态码则默认成功状态
+        const code = res.data.code || 200;
+        // 获取错误信息
+        // @ts-ignore
+        const msg = errorCode[code] || res.data.msg || errorCode.default
+        // 二进制数据则直接返回
+        if (res.request.responseType === 'blob' || res.request.responseType === 'arraybuffer') {
+            return res.data
+        }
         // if the custom code is not 20000, it is judged as an error.
-        if (res.code !== 200) {
+        if (code !== 200) {
             Message.error({
-                content: res.msg || 'Error',
+                content: msg || 'Error',
                 duration: 5 * 1000,
             });
-            // 50008: Illegal token; 50012: Other clients logged in; 50014: Token expired;
+            // 508: Illegal token; 512: Other clients logged in; 514: Token expired;
             if (
-                [50008, 50012, 50014].includes(res.code) &&
-                response.config.url !== '/api/user/info'
+                [508, 512, 514, 401].includes(code) &&
+                res.config.url !== '/api/user/info'
             ) {
                 Modal.error({
                     title: 'Confirm logout',
@@ -71,9 +83,9 @@ service.interceptors.response.use(
                     },
                 });
             }
-            return Promise.reject(new Error(res.msg || 'Error'));
+            return Promise.reject(new Error(msg || 'Error'));
         }
-        return res;
+        return res.data;
     },
     (error) => {
         Message.error({
@@ -83,5 +95,36 @@ service.interceptors.response.use(
         return Promise.reject(error);
     }
 );
+
+// 通用下载方法
+export function download(url: string, params: any, filename: string, config?: any) {
+    return service.post(url, params, {
+        // eslint-disable-next-line no-shadow
+        transformRequest: [(params) => {
+            return tansParams(params)
+        }],
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        responseType: 'blob',
+        ...config
+    }).then(async (data) => {
+        console.log('data1', data)
+        const isBlob = await blobValidate(data);
+        if (isBlob) {
+            // @ts-ignore
+            const blob = new Blob([data])
+            console.log('blob', blob)
+            console.log('data2', data)
+            saveAs(blob, filename)
+        } else {
+            // @ts-ignore
+            const resText = await data.text();
+            const rspObj = JSON.parse(resText);
+            Message.error(rspObj.msg);
+        }
+    }).catch((r) => {
+        console.error(r)
+        Message.error('下载文件出现错误，请联系管理员！')
+    })
+}
 
 export default service;

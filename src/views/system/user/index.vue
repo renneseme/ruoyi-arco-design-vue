@@ -106,11 +106,11 @@
                 :span="12"
                 style="display: flex; align-items: center; justify-content: end"
             >
-              <a-button>
-                <template #icon>
-                  <icon-download/>
-                </template>
-                下载
+              <a-button @click="handleExport">
+                  <template #icon>
+                      <icon-download/>
+                  </template>
+                  下载
               </a-button>
               <a-tooltip :content="$t('searchTable.actions.refresh')">
                 <div class="action-icon" @click="search"
@@ -204,30 +204,44 @@
                 <a-button-group>
                   <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.userId)">
                     <template #icon>
-                      <icon-edit/>
+                        <icon-edit/>
                     </template>
-                    修改
+                      修改
                   </a-button>
-                  <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
-                    <template #icon>
-                      <icon-delete/>
-                    </template>
-                    删除
-                  </a-button>
-                  <a-button v-permission="['admin']" type="text" size="mini">
-                    <template #icon>
-                      <icon-double-right/>
-                    </template>
-                    更多
-                  </a-button>
+                    <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+                        <template #icon>
+                            <icon-delete/>
+                        </template>
+                        删除
+                    </a-button>
+                    <a-dropdown trigger="hover">
+                        <a-button v-permission="['admin']" type="text" size="mini">
+                            <template #icon>
+                                <icon-double-right/>
+                            </template>
+                            更多
+                        </a-button>
+                        <template #content>
+                            <a-doption>
+                                <a-button v-permission="['admin']" type="text" size="mini"
+                                          @click="handleResetPwd(record)">
+                                    <template #icon>
+                                        <icon-unlock/>
+                                    </template>
+                                    重置密码
+                                </a-button>
+                            </a-doption>
+                        </template>
+                    </a-dropdown>
+
                 </a-button-group>
               </a-space>
             </template>
           </a-table>
         </a-card>
       </a-col>
-
       <user-edit v-model:id="currentId" v-model:visible="editVisible" @refresh-data-list="search"></user-edit>
+        <password-reset v-model:id="currentId" v-model:visible="pwdResetVisible"></password-reset>
     </a-row>
   </div>
 </template>
@@ -246,8 +260,10 @@ import cloneDeep from 'lodash/cloneDeep';
 import {TableColumnData} from '@arco-design/web-vue/es/table/interface';
 import {Pagination} from '@/types/global';
 import addDateRange from '@/utils/ruoyi';
+import {download} from '@/utils/request';
 import DeptTree from './components/dept-tree.vue';
 import UserEdit from './components/user-edit.vue';
+import PasswordReset from './components/password-reset.vue';
 
 type SizeProps = 'mini' | 'small' | 'medium' | 'large';
 type Column = TableColumnData & { checked?: true };
@@ -355,7 +371,6 @@ const fetchUserData = async (params: UserQueryParams = generateQueryParams()) =>
     pagination.total = total;
   } catch (err: any) {
     // you can report use errorHandler or other
-    Message.error(err);
   } finally {
     setLoading(false);
   }
@@ -377,6 +392,7 @@ const onPageChange = (current: number) => {
 
 const currentId = ref<number>();
 const editVisible = ref<boolean>(false);
+const pwdResetVisible = ref<boolean>(false);
 // 修改
 const handleUpdate = (userId: number) => {
   currentId.value = userId
@@ -393,16 +409,25 @@ const handleDelete = (row: any) => {
     titleAlign: 'start',
     title: '系统提示',
     content: `是否确认删除用户编号为"${row.userId}"的数据项？`,
-    okText: '确定',
-    cancelText: '取消',
-    onOk: () => {
-      delUser(row.userId).then(() => {
-        Message.success("删除成功");
-        search();
-      });
-    },
+      okText: '确定',
+      cancelText: '取消',
+      onOk: () => {
+          delUser(row.userId).then(() => {
+              Message.success("删除成功");
+              search();
+          });
+      },
   })
 };
+// 重置密码
+const handleResetPwd = (row: any) => {
+    currentId.value = row.userId
+    pwdResetVisible.value = true;
+}
+
+const handleExport = () => {
+    download('system/user/export', queryParams.value, `user_${new Date().getTime()}.xlsx`)
+}
 
 // 工具栏后置部分显示大小
 const size = ref<SizeProps>('medium');
@@ -410,7 +435,7 @@ const handleSelectDensity = (
     val: string | number | Record<string, any> | undefined,
     e: Event
 ) => {
-  size.value = val as SizeProps;
+    size.value = val as SizeProps;
 };
 const densityList = computed(() => [
   {

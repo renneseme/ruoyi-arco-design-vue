@@ -173,12 +173,8 @@ const reset = () => {
 
 // 获取部门树
 const fetchDeptData = async () => {
-  try {
     const {data} = await getDeptTreeSelect();
     state.deptOptions = data;
-  } catch (err: any) {
-    Message.error(err);
-  }
 };
 
 fetchDeptData();
@@ -197,19 +193,17 @@ const initData = async () => {
 initData();
 
 const getUserForm = async () => {
-  state.title = '修改用户';
-  try {
+    state.title = '修改用户';
+
     const {data, postIds, roleIds, code, msg} = await getUser(props.id);
     if (code && code === 200) {
-      state.form = data;
-      state.form.postIds = postIds;
-      state.form.roleIds = roleIds;
+        state.form = data;
+        state.form.postIds = postIds;
+        state.form.roleIds = roleIds;
     } else {
-      Message.error(msg)
+        Message.error(msg)
     }
-  } catch (err: any) {
-    Message.error(err)
-  }
+
 }
 
 const emits = defineEmits(['update:visible', 'refreshDataList']);
