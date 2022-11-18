@@ -17,7 +17,7 @@ export interface UserRecord {
   updateBy?: any;
   updateTime?: any;
   remark?: string;
-  userId?: number;
+  userId: number | undefined;
   deptId?: number;
   userName?: string;
   nickName?: string;
@@ -92,7 +92,7 @@ export function updateUser(data: UserRecord) {
 }
 
 // 删除用户
-export function delUser(userId: number) {
+export function delUser(userId: number | undefined) {
   return request({
     url: `/system/user/${userId}`,
     method: 'delete'
@@ -110,7 +110,7 @@ export function resetUserPwd(userId: number, password: string) {
 }
 
 // 用户状态修改
-export function changeUserStatus(userId: number, status: number) {
+export function changeUserStatus(userId: number | string | undefined, status: number | string) {
   const data = {userId, status};
   return request({
     url: '/system/user/changeStatus',

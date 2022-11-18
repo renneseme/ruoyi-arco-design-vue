@@ -1,6 +1,6 @@
 <template>
-  <a-modal :visible="open" :title="state.title" width="900px" @cancel="handleCancel" @ok="handleConfirm">
-    <a-form ref="formRef" :model="state.form" :rules="state.rules">
+  <a-modal :visible="open" :title="state.title" width="50vw" @cancel="handleCancel" @ok="handleConfirm">
+    <a-form ref="formRef" :model="state.form" :rules="state.rules" auto-label-width>
       <a-row :gutter="16">
         <a-col :span="12">
           <a-form-item
@@ -128,10 +128,10 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, reactive, ref, watch,} from "vue";
-import {addUser, getDeptTreeSelect, getUser, updateUser} from "@/api/system/user";
-import {Form, Message} from "@arco-design/web-vue";
-import {getDicts} from "@/api/system/dict-data";
+import {computed, reactive, ref, watch,} from 'vue';
+import {addUser, getDeptTreeSelect, getUser, updateUser} from '@/api/system/user';
+import {Form, Message} from '@arco-design/web-vue';
+import {getDicts} from '@/api/system/dict-data';
 
 const props = defineProps({
   visible: {
@@ -194,8 +194,7 @@ initData();
 
 const getUserForm = async () => {
     state.title = '修改用户';
-
-    const {data, postIds, roleIds, code, msg} = await getUser(props.id);
+  const {data, postIds, roleIds, code, msg} = await getUser(props.id as number | string);
     if (code && code === 200) {
         state.form = data;
         state.form.postIds = postIds;
@@ -203,7 +202,6 @@ const getUserForm = async () => {
     } else {
         Message.error(msg)
     }
-
 }
 
 const emits = defineEmits(['update:visible', 'refreshDataList']);
@@ -243,12 +241,11 @@ watch(
       }
     }
 )
-
 </script>
 
 <script lang="ts">
 export default {
-  name: "UserEdit"
+  name: "EditUser"
 };
 </script>
 

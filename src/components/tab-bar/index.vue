@@ -5,10 +5,11 @@
         <div class="tab-bar-scroll">
           <div class="tags-wrap">
             <tab-item
-                    v-for="(tag, index) in tagList"
-                    :key="tag.fullPath"
-                    :index="index"
-                    :item-data="tag"></tab-item>
+                v-for="(tag, index) in tagList"
+                :key="tag.fullPath"
+                :index="index"
+                :item-data="tag"
+            />
           </div>
         </div>
         <div class="tag-bar-operation"></div>
@@ -18,20 +19,21 @@
 </template>
 
 <script lang="ts" setup>
-    import {computed, onUnmounted, ref, watch} from 'vue';
-    import type {RouteLocationNormalized} from 'vue-router';
-    import {listenerRouteChange, removeRouteListener,} from '@/utils/route-listener';
-    import {useAppStore, useTabBarStore} from '@/store';
+import {computed, onUnmounted, ref, watch} from 'vue';
+import type {RouteLocationNormalized} from 'vue-router';
+import {listenerRouteChange, removeRouteListener,} from '@/utils/route-listener';
+import {useAppStore, useTabBarStore} from '@/store';
+import TabItem from './tab-item.vue';
 
-    const appStore = useAppStore();
-    const tabBarStore = useTabBarStore();
+const appStore = useAppStore();
+const tabBarStore = useTabBarStore();
 
-    const affixRef = ref();
-    const tagList = computed(() => {
-        return tabBarStore.getTabList;
-    });
-    const offsetTop = computed(() => {
-        return appStore.navbar ? 60 : 0;
+const affixRef = ref();
+const tagList = computed(() => {
+  return tabBarStore.getTabList;
+});
+const offsetTop = computed(() => {
+  return appStore.navbar ? 60 : 0;
 });
 
 watch(

@@ -28,6 +28,7 @@
                   :label-col-props="{ span: 6 }"
                   :wrapper-col-props="{ span: 18 }"
                   label-align="left"
+                  auto-label-width
               >
                 <a-row :gutter="16">
                   <a-col :span="8">
@@ -49,11 +50,15 @@
                   </a-col>
                   <a-col :span="8">
                     <a-form-item field="status" :label="'状态'">
-                      <a-input
-                          v-model="queryParams.status"
-                          :placeholder="'请输入用户状态'"
-                          maxlength="50"
-                      />
+                      <a-select v-model="queryParams.status" placeholder="请选择">
+                        <a-option
+                            v-for="dict in statusOptions"
+                            :key="dict.dictValue"
+                            :value="dict.dictValue"
+                            :label="dict.dictLabel"
+                        >{{ dict.dictLabel }}
+                        </a-option>
+                      </a-select>
                     </a-form-item>
                   </a-col>
                   <a-col :span="8">
@@ -189,15 +194,9 @@
               :size="size"
               @page-change="onPageChange"
           >
-            <template #index="{ rowIndex }">
-              {{
-                rowIndex + 1 + (pagination.current - 1) * pagination.pageSize
-              }}
-            </template>
             <template #status="{ record }">
-              <span v-if="record.status !== '0'" class="circle"></span>
-              <span v-else class="circle pass"></span>
-              {{ record.status === '0' ? '已启用' : '已禁用' }}
+              <a-switch :model-value="record.status" checked-value="0" unchecked-value="1"
+                        @change="handleStatusChange(record)"/>
             </template>
             <template #optional="{ record }">
               <a-space v-if="record.userId !== 1">
@@ -222,15 +221,17 @@
                             更多
                         </a-button>
                         <template #content>
-                            <a-doption>
-                                <a-button v-permission="['admin']" type="text" size="mini"
-                                          @click="handleResetPwd(record)">
-                                    <template #icon>
-                                        <icon-unlock/>
-                                    </template>
-                                    重置密码
-                                </a-button>
-                            </a-doption>
+                          <a-doption>
+                            <a-button
+                                v-permission="['admin']"
+                                type="text" size="mini"
+                                @click="handleResetPwd(record)">
+                              <template #icon>
+                                <icon-unlock/>
+                              </template>
+                              重置密码
+                            </a-button>
+                          </a-doption>
                         </template>
                     </a-dropdown>
 
@@ -240,8 +241,8 @@
           </a-table>
         </a-card>
       </a-col>
-      <user-edit v-model:id="currentId" v-model:visible="editVisible" @refresh-data-list="search"></user-edit>
-        <password-reset v-model:id="currentId" v-model:visible="pwdResetVisible"></password-reset>
+      <edit-user v-model:id="currentId" v-model:visible="editVisible" @refresh-data-list="search"></edit-user>
+      <reset-password v-model:id="currentId" v-model:visible="pwdResetVisible"></reset-password>
     </a-row>
   </div>
 </template>
@@ -250,8 +251,9 @@
 import {
   UserRecord,
   listUser,
-  UserQueryParams, delUser
+  UserQueryParams, delUser, changeUserStatus, getUser
 } from "@/api/system/user";
+import {getDicts} from '@/api/system/dict-data';
 import useLoading from '@/hooks/loading';
 import {Message, Modal} from "@arco-design/web-vue";
 import {computed, nextTick, reactive, ref, watch} from 'vue';
@@ -262,15 +264,15 @@ import {Pagination} from '@/types/global';
 import addDateRange from '@/utils/ruoyi';
 import {download} from '@/utils/request';
 import DeptTree from './components/dept-tree.vue';
-import UserEdit from './components/user-edit.vue';
-import PasswordReset from './components/password-reset.vue';
+import EditUser from './components/edit-user.vue';
+import ResetPassword from './components/reset-password.vue';
 
 type SizeProps = 'mini' | 'small' | 'medium' | 'large';
 type Column = TableColumnData & { checked?: true };
 
 const basePagination: Pagination = {
   current: 1,
-  pageSize: 20,
+  pageSize: 10,
 };
 const pagination = reactive({
   ...basePagination,
@@ -285,7 +287,7 @@ const renderData = ref<UserRecord[]>([]);
 const generateQueryParams = () => {
   return {
     pageNum: 1,
-    pageSize: 20,
+    pageSize: 10,
     userName: undefined,
     phonenumber: undefined,
     status: undefined,
@@ -308,12 +310,6 @@ const handleNodeClick = (id: any[]) => {
 }
 
 const columns = computed<TableColumnData[]>(() => [
-  {
-    title: '#',
-    dataIndex: 'index',
-    slotName: 'index',
-    width: 50,
-  },
   {
     title: '用户编号',
     dataIndex: 'userId',
@@ -362,6 +358,15 @@ const columns = computed<TableColumnData[]>(() => [
   },
 ]);
 
+// 初始化字典
+const statusOptions = ref([]);
+const initData = async () => {
+  const {data: statusData} = await getDicts('sys_normal_disable');
+  statusOptions.value = statusData;
+};
+
+initData();
+
 const fetchUserData = async (params: UserQueryParams = generateQueryParams()) => {
   setLoading(true);
   try {
@@ -393,28 +398,46 @@ const onPageChange = (current: number) => {
 const currentId = ref<number>();
 const editVisible = ref<boolean>(false);
 const pwdResetVisible = ref<boolean>(false);
-// 修改
-const handleUpdate = (userId: number) => {
-  currentId.value = userId
-  editVisible.value = true;
-};
 // 新增
 const handleAdd = () => {
   currentId.value = undefined
   editVisible.value = true;
 };
+// 修改
+const handleUpdate = (userId: number) => {
+  currentId.value = userId
+  editVisible.value = true;
+};
+// 启用禁用
+const handleStatusChange = (row: UserRecord) => {
+  const text = row.status === '0' ? '停用' : '启用';
+  const value = row.status === '0' ? '1' : '0';
+  Modal.confirm({
+    titleAlign: 'start',
+    title: '系统提示',
+    content: `确认要"${text}""${row.nickName}"用户吗？`,
+    okText: '确定',
+    cancelText: '取消',
+    onOk: () => {
+      changeUserStatus(row.userId, value).then(() => {
+        Message.success(`${text}成功`);
+        search();
+      });
+    },
+  })
+}
 // 删除
-const handleDelete = (row: any) => {
+const handleDelete = (row: UserRecord) => {
   Modal.confirm({
     titleAlign: 'start',
     title: '系统提示',
     content: `是否确认删除用户编号为"${row.userId}"的数据项？`,
-      okText: '确定',
-      cancelText: '取消',
-      onOk: () => {
-          delUser(row.userId).then(() => {
-              Message.success("删除成功");
-              search();
+    okText: '确定',
+    cancelText: '取消',
+    onOk: () => {
+      delUser(row.userId).then(() => {
+        Message.success("删除成功");
+        search();
           });
       },
   })

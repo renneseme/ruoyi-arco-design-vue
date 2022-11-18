@@ -47,9 +47,8 @@ export function tansParams(params: any) {
             if (typeof value === 'object') {
                 Object.keys(value).forEach((key) => {
                     if (value[key] !== null && value[key] !== "" && typeof (value[key]) !== 'undefined') {
-                        // eslint-disable-next-line no-shadow
-                        const params = `${propName}[${key}]`;
-                        const subPart = `${encodeURIComponent(params)}=`;
+                        const param = `${propName}[${key}]`;
+                        const subPart = `${encodeURIComponent(param)}=`;
                         result += `${subPart + encodeURIComponent(value[key])}&`;
                     }
                 })

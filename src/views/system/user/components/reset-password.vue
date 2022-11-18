@@ -2,11 +2,17 @@
     <a-modal v-model:visible="open" title="重置密码" @cancel="handleCancel" @ok="handleOk">
         <a-form :model="state.form">
             <a-form-item
-                    label="新密码" field="password" :rules="[
-            { min: 5, max: 20, message: '用户密码长度必须介于 5 和 20 之间' }
-          ]" :validate-trigger="['change', 'input']">
-                <a-input v-model="state.form.password" placeholder="请输入用户密码" type="password" maxlength="20"
-                         show-password/>
+                label="新密码"
+                field="password"
+                :rules="[ { min: 5, max: 20, message: '用户密码长度必须介于 5 和 20 之间' } ]"
+                :validate-trigger="['change', 'input']"
+            >
+              <a-input
+                  v-model="state.form.password"
+                  placeholder="请输入用户密码"
+                  type="password"
+                  maxlength="20"
+                  show-password/>
             </a-form-item>
         </a-form>
     </a-modal>
@@ -62,8 +68,9 @@
     }
 
 </script>
+
 <script lang="ts">
     export default {
-        name: "PasswordReset"
+      name: "ResetPassword"
     };
 </script>
