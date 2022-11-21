@@ -3,8 +3,8 @@
     <a-form ref="formRef" :model="state.form" auto-label-width>
       <a-row :gutter="16">
         <a-col :span="12">
-          <a-form-item label="角色名称" field="roleName"
-                       :rules="[{ required: true, message: '角色名称不能为空', trigger: 'blur' }]">
+          <a-form-item
+              label="角色名称" field="roleName" :rules="[{ required: true, message: '角色名称不能为空', trigger: 'blur' }]">
             <a-input v-model="state.form.roleName" placeholder="请输入角色名称"/>
           </a-form-item>
         </a-col>
@@ -16,8 +16,8 @@
           </a-form-item>
         </a-col>
         <a-col :span="12">
-          <a-form-item label="角色顺序" field="roleSort"
-                       :rules="[{ required: true, message: '角色顺序不能为空', trigger: 'blur' }]">
+          <a-form-item
+              label="角色顺序" field="roleSort" :rules="[{ required: true, message: '角色顺序不能为空', trigger: 'blur' }]">
             <a-input-number v-model="state.form.roleSort" :default-value="0" :min="0"/>
           </a-form-item>
         </a-col>

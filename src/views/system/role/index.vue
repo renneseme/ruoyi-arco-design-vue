@@ -87,7 +87,7 @@
               </a-button>
               <a-upload action="/">
                 <template #upload-button>
-                  <a-button>导入</a-button>
+                  <a-button>导出</a-button>
                 </template>
               </a-upload>
             </a-space>
@@ -136,9 +136,9 @@
                     <a-button
                         v-permission="['admin']"
                         type="text" size="mini"
-                        @click="handleResetPwd(record)">
+                        @click="handleDataScope(record)">
                       <template #icon>
-                        <icon-unlock/>
+                        <icon-check-circle/>
                       </template>
                       数据权限
                     </a-button>
@@ -147,9 +147,9 @@
                     <a-button
                         v-permission="['admin']"
                         type="text" size="mini"
-                        @click="handleResetPwd(record)">
+                        @click="handleAuthUser(record)">
                       <template #icon>
-                        <icon-unlock/>
+                        <icon-user-group/>
                       </template>
                       分配用户
                     </a-button>
@@ -166,6 +166,9 @@
         :status-options="state.statusOptions"
         @refresh-data-list="fetchRoleData">
     </edit-role>
+    <edit-data-scope
+        v-model:id="state.currentId" v-model:visible="state.editDataScopeVisible">
+    </edit-data-scope>
   </div>
 </template>
 
@@ -179,6 +182,7 @@ import useLoading from "@/hooks/loading";
 import {Message, Modal} from "@arco-design/web-vue";
 import {getDicts} from "@/api/system/dict-data";
 import EditRole from "./components/edit-role.vue"
+import EditDataScope from "./components/edit-data-scope.vue"
 
 const {loading, setLoading} = useLoading(true);
 
@@ -203,6 +207,8 @@ const state = reactive({
   roleList: [],
   currentId: 0,
   editVisible: false,
+  editDataScopeVisible: false,
+  editAuthUserVisible: false,
   columns: [
     {
       title: '角色编号',
@@ -331,6 +337,19 @@ const handleDelete = (row: RoleRecord) => {
     },
   })
 };
+
+// 分配数据权限操作
+const handleDataScope = (record: RoleRecord) => {
+  state.currentId = record.roleId
+  state.editDataScopeVisible = true;
+}
+
+// 分配用户操作
+const handleAuthUser = (record: RoleRecord) => {
+  state.currentId = record.roleId
+  state.editAuthUserVisible = true;
+}
+
 </script>
 
 <style scoped lang="less">

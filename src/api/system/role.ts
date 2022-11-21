@@ -135,7 +135,7 @@ export function authUserSelectAll(data: any) {
 }
 
 // 根据角色ID查询部门树结构
-export function deptTreeSelect(roleId: string) {
+export function deptTreeSelect(roleId: number) {
     return request({
         url: `/system/role/deptTree/${roleId}`,
         method: 'get'

@@ -35,4 +35,21 @@ const SYSTEM: AppRouteRecordRaw = {
   ],
 };
 
+const SYSTEM_TAB_ROUTES = [
+    {
+        path: '/system/role-auth',
+        component: DEFAULT_LAYOUT,
+        hidden: true,
+        permissions: ['system:role:edit'],
+        children: [
+            {
+                path: 'user/:roleId(\\d+)',
+                component: () => import('@/views/system/role/components/edit-auth-user.vue'),
+                name: 'AuthUser',
+                meta: {title: '分配用户', activeMenu: '/system/role'}
+            }
+        ]
+    },
+]
+
 export default SYSTEM;
