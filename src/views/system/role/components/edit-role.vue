@@ -64,12 +64,11 @@
                 </a-col>
               </a-row>
             </a-space>
-
           </a-form-item>
         </a-col>
         <a-col :span="24">
           <a-form-item label="备注" field="remark">
-            <a-input v-model="state.form.remark" type="textarea" placeholder="请输入内容"></a-input>
+            <a-textarea v-model="state.form.remark" type="textarea" placeholder="请输入内容"></a-textarea>
           </a-form-item>
         </a-col>
       </a-row>
@@ -224,6 +223,7 @@ watch(
     }
 )
 </script>
+
 <style>
 /* tree border */
 .tree-border {

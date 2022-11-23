@@ -181,10 +181,12 @@ import {changeRoleStatus, delRole, listRole, RoleRecord} from "@/api/system/role
 import useLoading from "@/hooks/loading";
 import {Message, Modal} from "@arco-design/web-vue";
 import {getDicts} from "@/api/system/dict-data";
+import {useRouter} from 'vue-router';
 import EditRole from "./components/edit-role.vue"
 import EditDataScope from "./components/edit-data-scope.vue"
 
 const {loading, setLoading} = useLoading(true);
+const router = useRouter();
 
 const state = reactive({
   pagination: {
@@ -346,8 +348,8 @@ const handleDataScope = (record: RoleRecord) => {
 
 // 分配用户操作
 const handleAuthUser = (record: RoleRecord) => {
-  state.currentId = record.roleId
-  state.editAuthUserVisible = true;
+  const {roleId} = record;
+  router.push({name: 'AuthUser', params: {roleId},});
 }
 
 </script>

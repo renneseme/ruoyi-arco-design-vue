@@ -119,7 +119,7 @@
       <a-row :gutter="16">
         <a-col :span="24">
           <a-form-item label="备注" label-col-flex="70px">
-            <a-input v-model="state.form.remark" placeholder="请输入内容"></a-input>
+            <a-textarea v-model="state.form.remark" placeholder="请输入内容"></a-textarea>
           </a-form-item>
         </a-col>
       </a-row>

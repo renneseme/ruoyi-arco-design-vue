@@ -117,7 +117,7 @@ const tagClose = (tag: TagProps, idx: number) => {
   tabBarStore.deleteTag(idx, tag);
   if (props.itemData.fullPath === route.fullPath) {
     const latest = tagList.value[idx - 1]; // 获取队列的前一个tab
-    router.push({name: latest.name});
+    router.push({name: latest.name, params: latest.params, query: latest.query});
   }
 };
 
@@ -135,7 +135,7 @@ const actionSelect = async (value: any) => {
 
     tabBarStore.freshTabList(copyTagList);
     if (currentRouteIdx < index) {
-      router.push({name: itemData.name});
+      router.push({name: itemData.name, params: itemData.params, query: itemData.query});
     }
   } else if (value === Eaction.right) {
     const currentRouteIdx = findCurrentRouteIndex();
@@ -143,14 +143,14 @@ const actionSelect = async (value: any) => {
 
     tabBarStore.freshTabList(copyTagList);
     if (currentRouteIdx > index) {
-      router.push({name: itemData.name});
+      router.push({name: itemData.name, params: itemData.params, query: itemData.query});
     }
   } else if (value === Eaction.others) {
     const filterList = tagList.value.filter((el, idx) => {
       return idx === 0 || idx === props.index;
     });
     tabBarStore.freshTabList(filterList);
-    router.push({name: itemData.name});
+    router.push({name: itemData.name, params: itemData.params, query: itemData.query});
   } else if (value === Eaction.reload) {
     tabBarStore.deleteCache(itemData);
     await router.push({

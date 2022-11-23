@@ -2,7 +2,7 @@ import {createRouter, createWebHistory} from 'vue-router';
 import NProgress from 'nprogress'; // progress bar
 import 'nprogress/nprogress.css';
 
-import {appRoutes} from './routes';
+import {appDynamicRoutes, appRoutes} from './routes';
 import {NOT_FOUND_ROUTE, REDIRECT_MAIN} from './routes/base';
 import createRouteGuard from './guard';
 
@@ -15,17 +15,18 @@ const router = createRouter({
       path: '/',
       redirect: 'login',
     },
-    {
-      path: '/login',
-      name: 'login',
-      component: () => import('@/views/login/index.vue'),
-      meta: {
-        requiresAuth: false,
+      {
+          path: '/login',
+          name: 'login',
+          component: () => import('@/views/login/index.vue'),
+          meta: {
+              requiresAuth: false,
+          },
       },
-    },
-    ...(appRoutes as any),
-    REDIRECT_MAIN,
-    NOT_FOUND_ROUTE,
+      ...(appRoutes as any),
+      ...(appDynamicRoutes as any),
+      REDIRECT_MAIN,
+      NOT_FOUND_ROUTE,
   ],
   scrollBehavior() {
     return {top: 0};

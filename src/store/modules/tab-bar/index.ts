@@ -5,12 +5,13 @@ import {isString} from '@/utils/is';
 import {TabBarState, TagProps} from './types';
 
 const formatTag = (route: RouteLocationNormalized): TagProps => {
-  const {name, meta, fullPath, query} = route;
+  const {name, meta, fullPath, query, params} = route;
   return {
     title: meta.locale || '',
     name: String(name),
     fullPath,
     query,
+    params,
     ignoreCache: meta.ignoreCache,
   };
 };

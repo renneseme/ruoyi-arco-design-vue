@@ -156,7 +156,7 @@ export function uploadAvatar(data: any) {
 }
 
 // 查询授权角色
-export function getAuthRole(userId: number) {
+export function getAuthRole(userId: number | string) {
   return request({
     url: `/system/user/authRole/${userId}`,
     method: 'get'

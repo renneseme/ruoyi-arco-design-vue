@@ -232,6 +232,17 @@
                               重置密码
                             </a-button>
                           </a-doption>
+                          <a-doption>
+                            <a-button
+                                v-permission="['admin']"
+                                type="text" size="mini"
+                                @click="handleAuthRole(record)">
+                              <template #icon>
+                                <icon-check-circle/>
+                              </template>
+                              分配角色
+                            </a-button>
+                          </a-doption>
                         </template>
                     </a-dropdown>
 
@@ -263,12 +274,14 @@ import {TableColumnData} from '@arco-design/web-vue/es/table/interface';
 import {Pagination} from '@/types/global';
 import addDateRange from '@/utils/ruoyi';
 import {download} from '@/utils/request';
+import {useRouter} from 'vue-router';
 import DeptTree from './components/dept-tree.vue';
 import EditUser from './components/edit-user.vue';
 import ResetPassword from './components/reset-password.vue';
 
 type SizeProps = 'mini' | 'small' | 'medium' | 'large';
 type Column = TableColumnData & { checked?: true };
+const router = useRouter();
 
 const basePagination: Pagination = {
   current: 1,
@@ -438,18 +451,24 @@ const handleDelete = (row: UserRecord) => {
       delUser(row.userId).then(() => {
         Message.success("删除成功");
         search();
-          });
-      },
+      });
+    },
   })
 };
 // 重置密码
 const handleResetPwd = (row: any) => {
-    currentId.value = row.userId
-    pwdResetVisible.value = true;
+  currentId.value = row.userId
+  pwdResetVisible.value = true;
+}
+
+// 重置密码
+const handleAuthRole = (record: any) => {
+  const {userId} = record;
+  router.push({name: 'AuthRole', params: {userId},});
 }
 
 const handleExport = () => {
-    download('system/user/export', queryParams.value, `user_${new Date().getTime()}.xlsx`)
+  download('system/user/export', queryParams.value, `user_${new Date().getTime()}.xlsx`)
 }
 
 // 工具栏后置部分显示大小
