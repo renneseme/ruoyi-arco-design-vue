@@ -1,13 +1,256 @@
 <template>
-<div>1</div>
+  <div class="container">
+    <!--面包屑-->
+    <Breadcrumb :items="['menu.system', 'menu.system.role', 'menu.system.auth-user']"/>
+    <a-card
+        class="general-card r-nav-card"
+        :body-style="{ padding: '15px' }"
+        :header-style="{ padding: '15px' }"
+    >
+      <a-row>
+        <!-- 搜索区块 -->
+        <a-col :flex="1">
+          <a-form
+              :model="state.queryParams"
+              :label-col-props="{ span: 6 }"
+              :wrapper-col-props="{ span: 18 }"
+              label-align="left"
+              auto-label-width
+          >
+            <a-row :gutter="16">
+              <a-col :span="8">
+                <a-form-item field="number" :label="'用户名称'">
+                  <a-input
+                      v-model="state.queryParams.userName"
+                      :placeholder="'请输入用户名称'"
+                  />
+                </a-form-item>
+              </a-col>
+              <a-col :span="8">
+                <a-form-item field="phonenumber" :label="'手机号码'">
+                  <a-input
+                      v-model="state.queryParams.phonenumber"
+                      :placeholder="'请输入手机号码'"
+                      maxlength="11"
+                  />
+                </a-form-item>
+              </a-col>
+              <a-col :span="8" style="text-align: right">
+                <a-space>
+                  <a-button type="primary" @click="fetchUserData">
+                    <template #icon>
+                      <icon-search/>
+                    </template>
+                    查询
+                  </a-button>
+                  <a-button @click="resetQueryForm">
+                    <template #icon>
+                      <icon-refresh/>
+                    </template>
+                    重置
+                  </a-button>
+                </a-space>
+              </a-col>
+            </a-row>
+          </a-form>
+        </a-col>
+        <a-divider style="margin-top: 0"/>
+        <!-- 工具栏 -->
+        <a-row style="margin-bottom: 16px">
+          <!-- 前置工具栏部分 -->
+          <a-col :span="12">
+            <a-space>
+              <a-button size="small" type="primary" @click="handleAdd">
+                <template #icon>
+                  <icon-plus/>
+                </template>
+                添加用户
+              </a-button>
+              <a-button size="small" status="warning" @click="handleAdd">
+                <template #icon>
+                  <icon-delete/>
+                </template>
+                批量取消授权
+              </a-button>
+              <a-button size="small" @click="close">
+                <template #icon>
+                  <icon-close/>
+                </template>
+                关闭
+              </a-button>
+            </a-space>
+          </a-col>
+        </a-row>
+      </a-row>
+      <!-- 表格数据-->
+      <a-table
+          v-model:selectedKeys="state.selectedKeys"
+          row-key="id"
+          :loading="loading"
+          :pagination="state.pagination"
+          :columns="state.columns"
+          :data="state.renderData"
+          :row-selection="state.rowSelection"
+          :bordered="false"
+          :size="'medium'"
+          @page-change="onPageChange"
+      >
+        <template #status="{ record }">
+          <a-tag :color="record.status === '0' ? 'arcoblue' : 'orangered'">{{
+              record.status === '0' ? '正常' : '停用'
+            }}
+          </a-tag>
+        </template>
+        <template #optional="{ record }">
+          <a-button-group>
+            <a-button type="text" size="mini" @click="handleAdd(record.userId)">
+              <template #icon>
+                <icon-delete/>
+              </template>
+              取消授权
+            </a-button>
+          </a-button-group>
+        </template>
+      </a-table>
+    </a-card>
+  </div>
 </template>
 
-<script>
+<script lang="ts">
+import useLoading from '@/hooks/loading';
+import {reactive} from 'vue';
+import {allocatedUserList} from "@/api/system/role";
+import {useRouter} from "vue-router";
+import {TagProps} from "@/store/modules/tab-bar/types";
+import {useTabBarStore} from "@/store";
+
 export default {
-  name: 'EditAuthUser'
+  name: 'EditAuthUser',
+  setup() {
+    const {loading, setLoading} = useLoading(true);
+    const state = reactive({
+      pagination: {
+        current: 1,
+        pageSize: 10,
+        total: 0,
+      },
+      queryParams: {
+        userName: undefined,
+        phonenumber: undefined,
+        roleId: undefined,
+      },
+      columns: [
+        {
+          title: '用户名称',
+          dataIndex: 'userName',
+          width: 150,
+        },
+        {
+          title: '用户昵称',
+          dataIndex: 'nickName',
+          width: 150,
+        },
+        {
+          title: '部门',
+          dataIndex: 'dept.deptName',
+          slotName: 'deptName',
+          width: 180,
+        },
+        {
+          title: '手机号码',
+          dataIndex: 'phonenumber',
+          width: 150,
+        },
+        {
+          title: '状态',
+          dataIndex: 'status',
+          slotName: 'status',
+          width: 120,
+        },
+        {
+          title: '创建时间',
+          dataIndex: 'createTime',
+          slotName: 'createTime',
+          width: 180,
+        },
+        {
+          title: '操作',
+          dataIndex: 'optional',
+          slotName: 'optional',
+          fixed: 'right',
+          width: 200,
+        },
+      ],
+      renderData: [],
+      selectedKeys: [],
+      rowSelection: {
+        type: 'checkbox',
+        showCheckedAll: true,
+        onlyCurrent: false,
+      },
+    });
+
+    const router = useRouter();
+    state.queryParams.roleId = router.currentRoute.value.params.roleId as any;
+
+    // 查询列表
+    const fetchUserData = async () => {
+      setLoading(true);
+      const {rows, total} = await allocatedUserList({
+        ...state.pagination,
+        ...state.queryParams
+      })
+      state.renderData = rows;
+      state.pagination.total = total;
+      setLoading(false);
+    };
+    fetchUserData()
+
+    // 重置表单
+    const resetQueryForm = () => {
+      state.pagination = {
+        current: 1,
+        pageSize: 10,
+        total: 1,
+      };
+      state.queryParams = {
+        userName: undefined,
+        phonenumber: undefined,
+        roleId: undefined,
+      };
+    };
+
+    // 分页切换
+    const onPageChange = (current: number) => {
+      state.pagination.current = current;
+      fetchUserData();
+    };
+
+    const tabBarStore = useTabBarStore();
+    // 关闭按钮
+    const close = () => {
+      const tabList = tabBarStore.getTabList;
+      const tag = tabList.find((x) => x.name === router.currentRoute.value.name) as TagProps
+      const idx = tabList.findIndex((x) => x.name === tag.name)
+      tabBarStore.deleteTag(idx, tag);
+      const latest = tabList[idx - 1]; // 获取队列的前一个tab
+      router.push({name: latest.name});
+    };
+
+    return {
+      loading,
+      state,
+      fetchUserData,
+      resetQueryForm,
+      onPageChange,
+      close,
+    }
+  },
 }
 </script>
 
-<style scoped>
-
+<style scoped lang="less">
+.container {
+  padding: 0 20px 20px 20px;
+}
 </style>

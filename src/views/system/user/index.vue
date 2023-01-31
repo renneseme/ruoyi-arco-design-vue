@@ -195,8 +195,10 @@
               @page-change="onPageChange"
           >
             <template #status="{ record }">
-              <a-switch :model-value="record.status" checked-value="0" unchecked-value="1"
-                        @change="handleStatusChange(record)"/>
+              <a-switch
+                  :model-value="record.status" checked-value="0" unchecked-value="1"
+                  @change="handleStatusChange(record)"
+              />
             </template>
             <template #optional="{ record }">
               <a-space v-if="record.userId !== 1">
@@ -262,7 +264,7 @@
 import {
   UserRecord,
   listUser,
-  UserQueryParams, delUser, changeUserStatus, getUser
+  UserQueryParams, delUser, changeUserStatus
 } from "@/api/system/user";
 import {getDicts} from '@/api/system/dict-data';
 import useLoading from '@/hooks/loading';

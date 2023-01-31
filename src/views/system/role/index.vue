@@ -7,8 +7,9 @@
         :body-style="{ padding: '15px' }"
         :header-style="{ padding: '15px' }"
     >
-      <!-- 搜索区块 -->
+
       <a-row>
+        <!-- 搜索区块 -->
         <a-col :flex="1">
           <a-form
               :model="state.queryParams"
@@ -203,8 +204,6 @@ const state = reactive({
   dateRange: [],
   // 字典
   statusOptions: [],
-  // 遮罩层
-  loading: true,
   // 角色表格数据
   roleList: [],
   currentId: 0,

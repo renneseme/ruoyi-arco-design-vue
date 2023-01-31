@@ -1,6 +1,4 @@
 import request from "@/utils/request";
-// @ts-ignore
-import qs from "qs";
 import {parseStrEmpty} from "@/utils/ruoyi";
 import {DeptRecord} from "@/api/system/detp";
 
@@ -57,11 +55,11 @@ export function getDeptTreeSelect() {
 }
 
 // 查询用户列表
-export function listUser(params: UserQueryParams) {
-  const paramStr = qs.stringify(params);
+export function listUser(query: UserQueryParams) {
   return request({
-    url: `/system/user/list?${paramStr}`,
+    url: '/system/user/list',
     method: 'get',
+    params: query
   })
 }
 
