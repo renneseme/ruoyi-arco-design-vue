@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.role']"/>
+    <Breadcrumb :items="['menu.system', 'menu.system.role']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"
@@ -23,8 +23,7 @@
                 <a-form-item field="number" :label="'角色名称'">
                   <a-input
                       v-model="state.queryParams.roleName"
-                      :placeholder="'请输入角色名称'"
-                  />
+                      :placeholder="'请输入角色名称'"></a-input>
                 </a-form-item>
               </a-col>
               <a-col :span="8">
@@ -32,8 +31,7 @@
                   <a-input
                       v-model="state.queryParams.roleKey"
                       :placeholder="'请输入权限字符'"
-                      maxlength="11"
-                  />
+                      maxlength="11"></a-input>
                 </a-form-item>
               </a-col>
               <a-col :span="8">
@@ -51,7 +49,7 @@
               </a-col>
               <a-col :span="8">
                 <a-form-item field="dateRange" :label="'创建时间'">
-                  <a-range-picker v-model="state.dateRange"/>
+                  <a-range-picker v-model="state.dateRange" style="width: 100%;"></a-range-picker>
                 </a-form-item>
               </a-col>
             </a-row>
@@ -107,8 +105,11 @@
           @page-change="onPageChange"
       >
         <template #status="{ record }">
-          <a-switch :model-value="record.status" checked-value="0" unchecked-value="1"
-                    @change="handleStatusChange(record)"/>
+          <a-switch
+              checked-value="0" unchecked-value="1"
+              :model-value="record.status"
+              @change="handleStatusChange(record)">
+          </a-switch>
         </template>
         <template #optional="{ record }">
           <a-space v-if="record.roleId !== 1">

@@ -60,13 +60,13 @@
           <!-- 前置工具栏部分 -->
           <a-col :span="12">
             <a-space>
-              <a-button size="small" type="primary" @click="handleAdd">
+              <a-button size="small" type="primary" @click="handleAddUser">
                 <template #icon>
                   <icon-plus/>
                 </template>
                 添加用户
               </a-button>
-              <a-button size="small" status="warning" @click="handleAdd">
+              <a-button size="small" status="warning" @click="handleBatchCancelAuthUser">
                 <template #icon>
                   <icon-delete/>
                 </template>
@@ -85,7 +85,7 @@
       <!-- 表格数据-->
       <a-table
           v-model:selectedKeys="state.selectedKeys"
-          row-key="id"
+          row-key="userId"
           :loading="loading"
           :pagination="state.pagination"
           :columns="state.columns"
@@ -103,7 +103,7 @@
         </template>
         <template #optional="{ record }">
           <a-button-group>
-            <a-button type="text" size="mini" @click="handleAdd(record.userId)">
+            <a-button type="text" size="mini" @click="handleCancelAuthUser(record)">
               <template #icon>
                 <icon-delete/>
               </template>
@@ -114,18 +114,24 @@
       </a-table>
     </a-card>
   </div>
+  <select-unallocated-user v-model:visible="state.visible" :role-id="state.queryParams.roleId"
+                           @refresh-data-list="fetchUserData"></select-unallocated-user>
 </template>
 
 <script lang="ts">
 import useLoading from '@/hooks/loading';
 import {reactive} from 'vue';
-import {allocatedUserList} from "@/api/system/role";
+import {allocatedUserList, authUserCancel, authUserCancelAll} from "@/api/system/role";
 import {useRouter} from "vue-router";
 import {TagProps} from "@/store/modules/tab-bar/types";
 import {useTabBarStore} from "@/store";
+import {Message, Modal} from "@arco-design/web-vue";
+import {UserRecord} from "@/api/system/user";
+import SelectUnallocatedUser from "./select-unallocated-user.vue";
 
 export default {
   name: 'EditAuthUser',
+  components: {SelectUnallocatedUser},
   setup() {
     const {loading, setLoading} = useLoading(true);
     const state = reactive({
@@ -151,9 +157,9 @@ export default {
           width: 150,
         },
         {
-          title: '部门',
-          dataIndex: 'dept.deptName',
-          slotName: 'deptName',
+          title: '邮箱',
+          dataIndex: 'email',
+          slotName: 'email',
           width: 180,
         },
         {
@@ -188,6 +194,8 @@ export default {
         showCheckedAll: true,
         onlyCurrent: false,
       },
+      // 选择用户弹窗
+      visible: false,
     });
 
     const router = useRouter();
@@ -226,6 +234,64 @@ export default {
       fetchUserData();
     };
 
+    // 添加用户
+    const handleAddUser = () => {
+      state.visible = true;
+    }
+
+    // 取消授权
+    const handleCancelAuthUser = async (row: UserRecord) => {
+      Modal.confirm({
+        titleAlign: 'start',
+        title: '系统提示',
+        content: `确认要取消该用户"${row.userName}"的角色吗？`,
+        okText: '确定',
+        cancelText: '取消',
+        onOk: async () => {
+          setLoading(true);
+          const {code} = await authUserCancel({
+            userId: row.userId,
+            roleId: state.queryParams.roleId
+          });
+          if (code === 200) {
+            Message.success("取消授权成功");
+            await fetchUserData();
+          }
+          setLoading(false);
+        },
+      })
+    };
+
+    // 批量取消授权
+    const handleBatchCancelAuthUser = async () => {
+      const userIds = state.selectedKeys.join(",");
+      const {roleId} = state.queryParams;
+      Modal.confirm({
+        titleAlign: 'start',
+        title: '系统提示',
+        content: '是否取消选中用户授权数据项？',
+        okText: '确定',
+        cancelText: '取消',
+        onOk: async () => {
+          setLoading(true);
+          const {code, msg} = await authUserCancelAll({
+            userIds,
+            roleId
+          });
+          if (code === 200) {
+            Message.success("取消授权成功");
+            await fetchUserData();
+          } else {
+            Message.error({
+              content: msg || '操作失败',
+              duration: 3 * 1000,
+            });
+          }
+          setLoading(false);
+        }
+      })
+    };
+
     const tabBarStore = useTabBarStore();
     // 关闭按钮
     const close = () => {
@@ -243,6 +309,9 @@ export default {
       fetchUserData,
       resetQueryForm,
       onPageChange,
+      handleAddUser,
+      handleCancelAuthUser,
+      handleBatchCancelAuthUser,
       close,
     }
   },
