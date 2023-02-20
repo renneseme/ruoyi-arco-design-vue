@@ -4,9 +4,9 @@ import {Message, Modal} from '@arco-design/web-vue';
 import {useUserStore} from '@/store';
 import {getToken} from '@/utils/auth';
 import {blobValidate, tansParams} from "@/utils/ruoyi";
-import {saveAs} from "file-saver";
 import errorCode from "@/utils/error-code";
 import cache from '@/plugins/cache'
+import {saveAs} from 'file-saver';
 
 export interface HttpResponse<T = unknown> {
     msg: string;
@@ -155,8 +155,6 @@ export function download(url: string, params: any, filename: string, config?: an
         if (isBlob) {
             // @ts-ignore
             const blob = new Blob([data])
-            console.log('blob', blob)
-            console.log('data2', data)
             saveAs(blob, filename)
         } else {
             // @ts-ignore

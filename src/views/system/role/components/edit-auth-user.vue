@@ -114,8 +114,9 @@
       </a-table>
     </a-card>
   </div>
-  <select-unallocated-user v-model:visible="state.visible" :role-id="state.queryParams.roleId"
-                           @refresh-data-list="fetchUserData"></select-unallocated-user>
+  <select-unallocated-user
+      v-model:visible="state.visible" :role-id="state.queryParams.roleId" @refresh-data-list="fetchUserData">
+  </select-unallocated-user>
 </template>
 
 <script lang="ts">

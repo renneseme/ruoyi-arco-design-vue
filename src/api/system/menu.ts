@@ -1,33 +1,33 @@
 import request from '@/utils/request'
 
-interface TreeMenuSelect {
+export interface TreeMenuSelect {
     id: number;
     label: string;
     children?: TreeMenuSelect[];
 }
 
-interface MenuRecord {
+export interface MenuRecord {
     createBy?: any;
-    createTime: string;
+    createTime?: string;
     updateBy?: any;
     updateTime?: any;
     remark?: any;
-    menuId: number;
-    menuName: string;
+    menuId?: number;
+    menuName?: string;
     parentName?: any;
-    parentId: number;
-    orderNum: number;
-    path: string;
+    parentId?: number;
+    orderNum?: number;
+    path?: string;
     component?: string;
     query?: string;
-    isFrame: string;
-    isCache: string;
-    menuType: string;
-    visible: string;
-    status: string;
-    perms: string;
-    icon: string;
-    children: any[];
+    isFrame?: string;
+    isCache?: string;
+    menuType?: string;
+    visible?: string;
+    status?: string;
+    perms?: string;
+    icon?: string;
+    children?: any[];
 }
 
 // 查询菜单列表
@@ -40,7 +40,7 @@ export function listMenu(query: any) {
 }
 
 // 查询菜单详细
-export function getMenu(menuId: number) {
+export function getMenu(menuId: number | string) {
     return request({
         url: `/system/menu/${menuId}`,
         method: 'get'
@@ -82,7 +82,7 @@ export function updateMenu(data: MenuRecord) {
 }
 
 // 删除菜单
-export function delMenu(menuId: number) {
+export function delMenu(menuId: number | undefined) {
     return request({
         url: `/system/menu/${menuId}`,
         method: 'delete'

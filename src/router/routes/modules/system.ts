@@ -32,6 +32,76 @@ const SYSTEM: AppRouteRecordRaw = {
               roles: ['admin'],
           },
       },
+      {
+          path: 'menu',
+          name: 'Menu',
+          component: () => import('@/views/system/menu/index.vue'),
+          meta: {
+              locale: 'menu.system.menu',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
+      {
+          path: 'dept',
+          name: 'Dept',
+          component: () => import('@/views/system/dept/index.vue'),
+          meta: {
+              locale: 'menu.system.dept',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
+      {
+          path: 'post',
+          name: 'Post',
+          component: () => import('@/views/system/post/index.vue'),
+          meta: {
+              locale: 'menu.system.post',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
+      {
+          path: 'dict',
+          name: 'Dict',
+          component: () => import('@/views/system/dict/index.vue'),
+          meta: {
+              locale: 'menu.system.dict',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
+      {
+          path: 'config',
+          name: 'Config',
+          component: () => import('@/views/system/config/index.vue'),
+          meta: {
+              locale: 'menu.system.config',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
+      {
+          path: 'notice',
+          name: 'Notice',
+          component: () => import('@/views/system/notice/index.vue'),
+          meta: {
+              locale: 'menu.system.notice',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
+      {
+          path: 'log',
+          name: 'Log',
+          component: () => import('@/views/monitor/operlog/index.vue'),
+          meta: {
+              locale: 'menu.system.log',
+              requiresAuth: true,
+              roles: ['admin'],
+          },
+      },
   ],
 };
 
