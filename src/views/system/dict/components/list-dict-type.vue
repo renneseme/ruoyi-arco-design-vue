@@ -65,9 +65,8 @@
 
 import {reactive} from "vue";
 import useLoading from "@/hooks/loading";
-import {listType} from "@/api/system/dict-type";
+import {delType, listType} from "@/api/system/dict-type";
 import {Message, Modal} from "@arco-design/web-vue";
-import {delPost} from "@/api/system/post";
 import EditDictType from "./edit-dict-type.vue";
 
 const state = reactive({
@@ -148,7 +147,7 @@ const handleDelete = (type: any) => {
     okText: '确定',
     cancelText: '取消',
     onOk: () => {
-      delPost(type.dictId as number).then(() => {
+      delType(type.dictId).then(() => {
         Message.success("删除成功");
         searchType();
       });

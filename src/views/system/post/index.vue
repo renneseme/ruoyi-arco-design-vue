@@ -121,8 +121,11 @@
         </template>
       </a-table>
     </a-card>
-    <edit-post v-model:id="state.currentId" v-model:parent-id="state.currentParentId"
-               v-model:visible="state.editVisible" @refresh-data-list="fetchPostData"></edit-post>
+    <edit-post
+        v-model:id="state.currentId"
+        v-model:visible="state.editVisible"
+        @refresh-data-list="fetchPostData">
+    </edit-post>
   </div>
 </template>
 
@@ -163,8 +166,6 @@ const state = reactive({
   currentId: 0,
   // 显示编辑页面
   editVisible: false,
-  // 是否全部展开
-  isExpandAll: false,
   // 列表显示列
   columns: [
     {
