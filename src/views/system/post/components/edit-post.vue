@@ -151,8 +151,7 @@ watch(
         reset();
       }
     }
-)
-
+);
 
 </script>
 
