@@ -105,6 +105,7 @@
               ref="tableRef"
               row-key="postId"
               :loading="loading"
+              :pagination="pagination"
               :columns="state.columns"
               :data="state.dictDataList"
               :bordered="false"

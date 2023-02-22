@@ -24,7 +24,7 @@
                   v-for="dict in state.configTypeOptions"
                   :key="dict.dictValue"
                   :value="dict.dictValue"
-                  :label="dict.dictValue"
+                  :label="dict.dictLabel"
               >{{ dict.dictLabel }}
               </a-radio>
             </a-radio-group>
@@ -44,7 +44,7 @@
 import {computed, reactive, ref, watch} from "vue";
 import {getDicts} from "@/api/system/dict-data";
 import {Form, Message} from "@arco-design/web-vue";
-import {addConfig, delConfig, getConfig, updateConfig} from "@/api/system/config";
+import {addConfig, getConfig, updateConfig} from "@/api/system/config";
 
 const props = defineProps({
   visible: {
@@ -142,15 +142,20 @@ const getConfigForm = async (id: number) => {
 };
 
 watch(
-    () => props.id,
+    () => props.visible,
     (value) => {
       if (value) {
         state.title = '修改参数';
-        getConfigForm(value);
+        if (props.id) {
+          getConfigForm(props.id);
+        } else {
+          reset();
+        }
       } else {
         reset();
       }
     }
+    , {immediate: true}
 );
 
 </script>

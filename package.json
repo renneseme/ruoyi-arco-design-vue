@@ -33,6 +33,8 @@
     "@arco-design/web-vue": "^2.43.0",
     "@types/file-saver": "^2.0.5",
     "@vueuse/core": "^9.3.0",
+    "@wangeditor/editor": "^5.1.23",
+    "@wangeditor/editor-for-vue": "^5.1.12",
     "axios": "^0.24.0",
     "dayjs": "^1.11.5",
     "echarts": "^5.4.0",

@@ -120,12 +120,14 @@ const handleConfirm = () => {
           Message.success("修改成功");
           emits('update:visible', false);
           emits('refreshDataList');
+          reset();
         });
       } else {
         addPost(state.form).then(() => {
           Message.success("新增成功");
           emits('update:visible', false);
           emits('refreshDataList');
+          reset();
         });
       }
     }
@@ -142,15 +144,19 @@ const getPostForm = async (id: number) => {
 };
 
 watch(
-    () => props.id,
+    () => props.visible,
     (value) => {
       if (value) {
-        state.title = '修改岗位';
-        getPostForm(value);
+        if (props.id) {
+          state.title = '修改岗位';
+          getPostForm(props.id);
+        } else {
+          reset();
+        }
       } else {
         reset();
       }
-    }
+    }, {immediate: true},
 );
 
 </script>

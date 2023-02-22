@@ -223,6 +223,7 @@ const handleConfirm = () => {
           emits('update:visible', false);
           emits('update:parentId', 0);
           emits('refreshDataList');
+          reset();
         });
       } else {
         addMenu(state.form).then(() => {
@@ -230,6 +231,7 @@ const handleConfirm = () => {
           emits('update:visible', false);
           emits('update:parentId', 0);
           emits('refreshDataList');
+          reset();
         });
       }
     }
@@ -255,7 +257,8 @@ watch(
         reset();
         state.form.parentId = props.parentId;
       }
-    }, {immediate: true}
+    },
+    {immediate: true}
 )
 watch(
     () => props.parentId,

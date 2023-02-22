@@ -55,9 +55,9 @@
             </a-row>
           </a-form>
         </a-col>
-        <a-divider style="height: 42px" direction="vertical"/>
+        <a-divider style="height: 84px" direction="vertical"/>
         <a-col :flex="'86px'" style="text-align: right">
-          <a-space :size="18">
+          <a-space direction="vertical" :size="18">
             <a-button type="primary" @click="fetchConfigData">
               <template #icon>
                 <icon-search/>
@@ -95,6 +95,7 @@
           ref="tableRef"
           row-key="configId"
           :loading="loading"
+          :pagination="pagination"
           :columns="state.columns"
           :data="state.configList"
           :bordered="false"
@@ -156,8 +157,6 @@ const pagination = reactive({
 
 const state = reactive({
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
     configName: undefined,
     configKey: undefined,
     configType: undefined
@@ -185,7 +184,7 @@ const state = reactive({
       dataIndex: 'configName',
       slotName: 'configName',
       ellipsis: true,
-      tooltip: {position: 'left'},
+      tooltip: {position: 'right'},
       width: 200,
     },
     {
@@ -211,7 +210,7 @@ const state = reactive({
       dataIndex: 'remark',
       slotName: 'remark',
       ellipsis: true,
-      tooltip: {position: 'left'},
+      tooltip: {position: 'right'},
       width: 300,
     },
     {
@@ -240,8 +239,6 @@ initData();
 // 重置查询表单
 const resetQueryForm = () => {
   state.queryParams = {
-    pageNum: 1,
-    pageSize: 10,
     configName: undefined,
     configKey: undefined,
     configType: undefined
@@ -254,10 +251,10 @@ const resetQueryForm = () => {
 const fetchConfigData = async () => {
   setLoading(true);
   const {rows, total} = await listConfig({
+    ...pagination,
     ...addDateRange(state.queryParams, state.dateRange)
   })
   state.configList = rows;
-  pagination.current = state.queryParams.pageNum;
   pagination.total = total;
   setLoading(false);
 };
@@ -265,7 +262,7 @@ fetchConfigData();
 
 // 分页
 const onPageChange = (current: number) => {
-  state.queryParams.pageNum = current;
+  pagination.current = current;
   fetchConfigData();
 };
 
@@ -290,7 +287,7 @@ const handleDelete = (row: ConfigRecord) => {
     okText: '确定',
     cancelText: '取消',
     onOk: () => {
-      delConfig(row.configId).then(() => {
+      delConfig(row.configId as number).then(() => {
         Message.success("删除成功");
         fetchConfigData();
       });

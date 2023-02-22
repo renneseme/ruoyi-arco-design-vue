@@ -90,6 +90,7 @@
           ref="tableRef"
           row-key="postId"
           :loading="loading"
+          :pagination="pagination"
           :columns="state.columns"
           :data="state.postList"
           :bordered="false"
@@ -155,8 +156,6 @@ const state = reactive({
     postName: undefined,
     status: undefined,
     params: undefined,
-    pageNum: 1,
-    pageSize: 10,
   },
   // 列表数据
   postList: [],
@@ -228,8 +227,6 @@ const resetQueryForm = () => {
     postName: undefined,
     status: undefined,
     params: undefined,
-    pageNum: 1,
-    pageSize: 10,
   };
   state.currentId = 0;
 };
@@ -238,10 +235,10 @@ const resetQueryForm = () => {
 const fetchPostData = async () => {
   setLoading(true);
   const {rows, total} = await listPost({
+    ...pagination,
     ...state.queryParams,
   })
   state.postList = rows;
-  pagination.current = state.queryParams.pageNum;
   pagination.total = total;
   setLoading(false);
 };
@@ -249,7 +246,7 @@ fetchPostData();
 
 // 分页
 const onPageChange = (current: number) => {
-  state.queryParams.pageNum = current;
+  pagination.current = current;
   fetchPostData();
 };
 
