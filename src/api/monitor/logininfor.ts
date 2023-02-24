@@ -10,7 +10,7 @@ export function listLogininfor(query: any) {
 }
 
 // 删除登录日志
-export function delLogininfor(infoId: number) {
+export function delLogininfor(infoId: number | string) {
     return request({
         url: `/monitor/logininfor/${infoId}`,
         method: 'delete'

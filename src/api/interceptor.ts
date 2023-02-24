@@ -11,8 +11,8 @@ export interface HttpResponse<T = unknown> {
     rows?: T;
 }
 
-if (import.meta.env.VITE_API_BASE_URL) {
-    axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL;
+if (import.meta.env.VITE_APP_BASE_API) {
+    axios.defaults.baseURL = import.meta.env.VITE_APP_BASE_API;
 }
 
 axios.interceptors.request.use(

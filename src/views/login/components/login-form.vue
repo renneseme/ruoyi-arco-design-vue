@@ -98,8 +98,7 @@ import {useI18n} from 'vue-i18n';
 import {useStorage} from '@vueuse/core';
 import {useUserStore} from '@/store';
 import useLoading from '@/hooks/loading';
-import type {LoginData} from '@/api/user';
-import {CodeImg, getCodeImg} from '@/api/user';
+import {LoginData, CodeImg, getCodeImg} from '@/api/login';
 
 const router = useRouter();
 const {t} = useI18n();

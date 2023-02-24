@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 // 查询在线用户列表
-export function listOnline(query: number) {
+export function listOnline(query: any) {
     return request({
         url: '/monitor/online/list',
         method: 'get',

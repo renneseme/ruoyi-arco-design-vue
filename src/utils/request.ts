@@ -17,14 +17,12 @@ export interface HttpResponse<T = unknown> {
 
 // 创建axios实例
 const service = axios.create({
-    // axios中请求配置有baseURL选项，表示请求URL公共部分
-    baseURL: process.env.VUE_APP_BASE_API,
     // 超时
     timeout: 10000
 })
 
 if (import.meta.env.VITE_API_BASE_URL) {
-    service.defaults.baseURL = import.meta.env.VITE_API_BASE_URL;
+    service.defaults.baseURL = import.meta.env.VITE_APP_BASE_API;
 }
 
 service.interceptors.request.use(
@@ -51,6 +49,9 @@ service.interceptors.request.use(
         // Arco列表接收分页参数转换
         if (config.params && config.params.current) {
             config.params.pageNum = config.params.current
+        }
+        if (config.params && config.params.isAsc) {
+            config.params.isAsc = `${config.params.isAsc}ing`;
         }
         // get请求映射params参数
         if (config.method === 'get' && config.params) {

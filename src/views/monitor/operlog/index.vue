@@ -93,7 +93,7 @@
           <a-col :span="12">
             <a-space>
               <a-space>
-                <a-button status="danger" @click="handleDelete">
+                <a-button status="danger" :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
                   <template #icon>
                     <icon-delete/>
                   </template>
@@ -120,8 +120,8 @@
       <!-- 表格数据-->
       <a-table
           ref="tableRef"
-          row-key="operId"
           v-model:selectedKeys="state.selectedKeys"
+          row-key="operId"
           :loading="loading"
           :pagination="pagination"
           :columns="state.columns"
@@ -129,6 +129,7 @@
           :row-selection="state.rowSelection"
           :bordered="false"
           :size="'medium'"
+          @sorter-change="handleSorterChange"
           @page-change="onPageChange"
       >
         <template #businessType="{ record }">
@@ -184,6 +185,8 @@ const pagination = reactive({
 
 const state = reactive({
   queryParams: {
+    orderByColumn: '',
+    isAsc: '',
     title: undefined,
     operName: undefined,
     businessType: undefined,
@@ -258,6 +261,9 @@ const state = reactive({
       title: '操作日期',
       dataIndex: 'operTime',
       slotName: 'operTime',
+      sortable: {
+        sortDirections: ['ascend', 'descend']
+      },
       width: 200,
     },
     {
@@ -288,6 +294,8 @@ initData();
 // 重置查询表单
 const resetQueryForm = () => {
   state.queryParams = {
+    orderByColumn: '',
+    isAsc: '',
     title: undefined,
     operName: undefined,
     businessType: undefined,
@@ -316,13 +324,14 @@ const onPageChange = (current: number) => {
   fetchOperlogData();
 };
 
-// 打开新增
-const handleAdd = () => {
-  state.editVisible = true;
-  state.currentId = 0;
-};
+// 排序触发事件
+const handleSorterChange = (dataIndex: string, direction: string) => {
+  state.queryParams.orderByColumn = dataIndex;
+  state.queryParams.isAsc = direction;
+  fetchOperlogData();
+}
 
-// 打开编辑
+// 打开详情
 const handleView = (currentRow: any) => {
   state.editVisible = true;
   state.currentRow = currentRow;
@@ -366,7 +375,7 @@ const handleClean = () => {
 // 导出按钮操作
 const handleExport = () => {
   download('monitor/operlog/export', state.queryParams, `operlog_${new Date().getTime()}.xlsx`)
-}
+};
 
 </script>
 
