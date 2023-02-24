@@ -93,15 +93,39 @@ const SYSTEM: AppRouteRecordRaw = {
           },
       },
       {
-          path: 'log',
+          path: '/log',
           name: 'Log',
-          component: () => import('@/views/monitor/operlog/index.vue'),
+          component: '',
           meta: {
               locale: 'menu.system.log',
               requiresAuth: true,
-              roles: ['admin'],
+              icon: 'icon-menu',
+              order: 1,
           },
+          children: [
+              {
+                  path: 'operlog',
+                  name: 'operlog',
+                  component: () => import('@/views/monitor/operlog/index.vue'),
+                  meta: {
+                      locale: 'menu.system.operlog',
+                      requiresAuth: true,
+                      roles: ['admin'],
+                  },
+              },
+              {
+                  path: 'logininfor',
+                  name: 'logininfor',
+                  component: () => import('@/views/monitor/logininfor/index.vue'),
+                  meta: {
+                      locale: 'menu.system.logininfor',
+                      requiresAuth: true,
+                      roles: ['admin'],
+                  },
+              },
+          ]
       },
+
   ],
 };
 

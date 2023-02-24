@@ -58,6 +58,8 @@ export default {
     'menu.system.config': '参数管理',
     'menu.system.notice': '通知管理',
     'menu.system.log': '日志管理',
+    'menu.system.operlog': '操作日志',
+    'menu.system.logininfor': '登陆日志',
 
     'menu.monitor': '系统监控',
     'menu.monitor.online': '在线用户',
