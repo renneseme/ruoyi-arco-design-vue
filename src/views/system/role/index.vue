@@ -178,7 +178,7 @@
 
 // 初始化查询参数
 import {reactive} from "vue";
-import addDateRange from "@/utils/ruoyi";
+import addDateRange from "@/utils/common";
 import {changeRoleStatus, delRole, listRole, RoleRecord} from "@/api/system/role";
 import useLoading from "@/hooks/loading";
 import {Message, Modal} from "@arco-design/web-vue";

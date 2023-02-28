@@ -64,6 +64,7 @@ export default {
     'menu.monitor': '系统监控',
     'menu.monitor.online': '在线用户',
     'menu.monitor.job': '定时任务',
+    'menu.monitor.job-log': '调度日志',
     'menu.monitor.druid': '数据监控',
     'menu.monitor.server': '服务监控',
     'menu.monitor.cache-info': '缓存监控',

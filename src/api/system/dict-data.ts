@@ -1,5 +1,23 @@
 import request from '@/utils/request'
 
+export interface DictDataRecord {
+    createBy: string;
+    createTime: string;
+    updateBy?: any;
+    updateTime?: any;
+    remark: string;
+    dictCode: number;
+    dictSort: number;
+    dictLabel: string;
+    dictValue: string;
+    dictType: string;
+    cssClass: string;
+    listClass: string;
+    isDefault: string;
+    status: string;
+    default: boolean;
+}
+
 // 查询字典数据列表
 export function listData(query: any) {
     return request({

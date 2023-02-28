@@ -71,3 +71,39 @@ export async function blobValidate(data: any) {
     }
 }
 
+// 回显数据字典
+export function selectDictLabel(dictOptions: Array<any>, value: string) {
+    if (value === undefined) {
+        return "";
+    }
+    const actions = [];
+    dictOptions.forEach((element) => {
+        if (element.dictValue === value) {
+            actions.push(element.dictLabel);
+        }
+    })
+    if (actions.length === 0) {
+        actions.push(value);
+    }
+    return actions.join('');
+}
+
+// 回显数据字典（字符串、数组）
+export function selectDictLabels(dictOptions: Array<any>, value: string | Array<string>, separator: string) {
+    if (value === undefined || value === null) {
+        return "";
+    }
+    if (value instanceof String) {
+        value = value.split(",");
+    }
+    const actions = [];
+    dictOptions.forEach((element) => {
+        if (value.includes(element.dictValue)) {
+            actions.push(element.dictLabel);
+        }
+    })
+    if (actions.length === 0) {
+        actions.push(`${value}${separator}`);
+    }
+    return actions.join('');
+}

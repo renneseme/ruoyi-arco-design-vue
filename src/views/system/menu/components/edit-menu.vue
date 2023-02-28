@@ -56,8 +56,8 @@
           </a-form-item>
         </a-col>
         <a-col v-if="state.form.menuType !== 'M'" :span="12">
-          <a-form-item label="权限字符" field="perms"
-                       tooltip="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasPermi('system:user:list')`)">
+          <a-form-item
+              label="权限字符" field="perms" tooltip="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasPermi('system:user:list')`)">
             <a-input v-model="state.form.perms" placeholder="请输入权限标识" maxlength="100"/>
           </a-form-item>
         </a-col>

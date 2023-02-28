@@ -6,10 +6,11 @@
             v-if="item.listClass === 'default' || item.listClass === ''"
             :key="item.dictValue"
             :index="index"
-            :style="'color: ' + state.listClassOptions[item.listClass].color"
+            :style="item.listClass ? 'color: ' + state.listClassOptions[item.listClass].color : ''"
         >{{ item.dictLabel }}</span
         >
         <a-tag
+            v-else
             :key="item.dictValue"
             :index="index"
             :color="item.listClass === 'primary' ? 'blue' : state.listClassOptions[item.listClass].color"

@@ -1,5 +1,22 @@
 import request from '@/utils/request'
 
+export interface JobLogRecord {
+    createBy?: any;
+    createTime?: string;
+    updateBy?: any;
+    updateTime?: any;
+    remark?: any;
+    jobLogId?: number;
+    jobName?: string;
+    jobGroup?: string;
+    invokeTarget?: string;
+    jobMessage?: string;
+    status?: string;
+    exceptionInfo?: string;
+    startTime?: any;
+    stopTime?: any;
+}
+
 // 查询调度日志列表
 export function listJobLog(query: any) {
     return request({
@@ -10,7 +27,7 @@ export function listJobLog(query: any) {
 }
 
 // 删除调度日志
-export function delJobLog(jobLogId: number) {
+export function delJobLog(jobLogId: number | string) {
     return request({
         url: `/monitor/jobLog/${jobLogId}`,
         method: 'delete'

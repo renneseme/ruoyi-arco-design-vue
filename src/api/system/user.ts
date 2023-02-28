@@ -1,5 +1,5 @@
 import request from "@/utils/request";
-import {parseStrEmpty} from "@/utils/ruoyi";
+import {parseStrEmpty} from "@/utils/common";
 import {DeptRecord} from "@/api/system/detp";
 
 export interface DeptTreeData {

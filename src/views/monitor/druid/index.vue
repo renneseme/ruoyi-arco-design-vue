@@ -1,5 +1,11 @@
 <template>
-  <i-frame :src="state.url"></i-frame>
+  <div class="container">
+    <!--面包屑-->
+    <Breadcrumb :items="['menu.monitor', 'menu.monitor.druid']"></Breadcrumb>
+
+    <i-frame :src="state.url"></i-frame>
+
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -12,5 +18,7 @@ const state = {
 </script>
 
 <style scoped>
-
+.container {
+  padding: 0 20px 20px 20px;
+}
 </style>

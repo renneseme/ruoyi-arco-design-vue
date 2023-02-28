@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-interface JobRecord {
+export interface JobRecord {
     createBy?: string;
     createTime?: string;
     updateBy?: any;
@@ -27,7 +27,7 @@ export function listJob(query: any) {
 }
 
 // 查询定时任务调度详细
-export function getJob(jobId: number) {
+export function getJob(jobId: number | string) {
     return request({
         url: `/monitor/job/${jobId}`,
         method: 'get'

@@ -125,8 +125,12 @@
       </a-table>
     </a-card>
   </div>
-  <edit-dept v-model:id="state.currentId" v-model:parent-id="state.currentParentId" v-model:visible="state.editVisible"
-             @refresh-data-list="fetchDeptData"></edit-dept>
+  <edit-dept
+      v-model:id="state.currentId"
+      v-model:parent-id="state.currentParentId"
+      v-model:visible="state.editVisible"
+      @refresh-data-list="fetchDeptData">
+  </edit-dept>
 </template>
 
 <script lang="ts" setup>

@@ -141,7 +141,7 @@ import {reactive} from "vue";
 import {getDicts} from "@/api/system/dict-data";
 import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
-import addDateRange from "@/utils/ruoyi";
+import addDateRange from "@/utils/common";
 import {cleanLogininfor, delLogininfor, listLogininfor, unlockLogininfor} from "@/api/monitor/logininfor";
 import {download} from "@/utils/request";
 import DictTag from "@/components/dict-tag/index.vue";

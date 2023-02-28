@@ -27,10 +27,8 @@ const init = () => {
     iframe.onload = () => {
       state.spinning = false;
     };
-    window.onresize = function temp() {
-      state.height = `${document.documentElement.clientHeight - 136}px;`;
-      state.width = `${document.documentElement.clientWidth - 220}px;`;
-    };
+    state.height = `${document.documentElement.clientHeight - 213}px;`;
+    state.width = `${document.documentElement.clientWidth - 242}px;`;
   }
 }
 

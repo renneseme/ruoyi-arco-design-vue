@@ -3,7 +3,7 @@ import axios from 'axios';
 import {Message, Modal} from '@arco-design/web-vue';
 import {useUserStore} from '@/store';
 import {getToken} from '@/utils/auth';
-import {blobValidate, tansParams} from "@/utils/ruoyi";
+import {blobValidate, tansParams} from "@/utils/common";
 import errorCode from "@/utils/error-code";
 import cache from '@/plugins/cache'
 import {saveAs} from 'file-saver';

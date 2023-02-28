@@ -141,7 +141,7 @@ import {getDicts} from "@/api/system/dict-data";
 import {ConfigRecord, delConfig, listConfig} from "@/api/system/config";
 import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
-import addDateRange from "@/utils/ruoyi";
+import addDateRange from "@/utils/common";
 import DictTag from "@/components/dict-tag/index.vue";
 import EditConfig from "./components/edit-config.vue";
 
@@ -278,7 +278,7 @@ const handleUpdate = (configId: number) => {
   state.editVisible = true;
 };
 
-// 删除菜单
+// 删除
 const handleDelete = (row: ConfigRecord) => {
   Modal.confirm({
     titleAlign: 'start',

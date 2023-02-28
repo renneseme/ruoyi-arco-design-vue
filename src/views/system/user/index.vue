@@ -274,7 +274,7 @@ import Sortable from 'sortablejs';
 import cloneDeep from 'lodash/cloneDeep';
 import {TableColumnData} from '@arco-design/web-vue/es/table/interface';
 import {Pagination} from '@/types/global';
-import addDateRange from '@/utils/ruoyi';
+import addDateRange from '@/utils/common';
 import {download} from '@/utils/request';
 import {useRouter} from 'vue-router';
 import DeptTree from './components/dept-tree.vue';
