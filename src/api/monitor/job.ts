@@ -1,4 +1,4 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 export interface JobRecord {
     createBy?: string;
@@ -19,7 +19,7 @@ export interface JobRecord {
 
 // 查询定时任务调度列表
 export function listJob(query: any) {
-    return request({
+    return axios({
         url: '/monitor/job/list',
         method: 'get',
         params: query
@@ -28,7 +28,7 @@ export function listJob(query: any) {
 
 // 查询定时任务调度详细
 export function getJob(jobId: number | string) {
-    return request({
+    return axios({
         url: `/monitor/job/${jobId}`,
         method: 'get'
     })
@@ -36,7 +36,7 @@ export function getJob(jobId: number | string) {
 
 // 新增定时任务调度
 export function addJob(data: JobRecord) {
-    return request({
+    return axios({
         url: '/monitor/job',
         method: 'post',
         data
@@ -45,7 +45,7 @@ export function addJob(data: JobRecord) {
 
 // 修改定时任务调度
 export function updateJob(data: JobRecord) {
-    return request({
+    return axios({
         url: '/monitor/job',
         method: 'put',
         data
@@ -54,7 +54,7 @@ export function updateJob(data: JobRecord) {
 
 // 删除定时任务调度
 export function delJob(jobId: number) {
-    return request({
+    return axios({
         url: `/monitor/job/${jobId}`,
         method: 'delete'
     })
@@ -66,7 +66,7 @@ export function changeJobStatus(jobId: number, status: string) {
         jobId,
         status
     }
-    return request({
+    return axios({
         url: '/monitor/job/changeStatus',
         method: 'put',
         data
@@ -79,7 +79,7 @@ export function runJob(jobId: number, jobGroup: string) {
         jobId,
         jobGroup
     }
-    return request({
+    return axios({
         url: '/monitor/job/run',
         method: 'put',
         data

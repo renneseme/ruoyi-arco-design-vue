@@ -1,4 +1,4 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 interface Info {
     aof_rewrite_scheduled: string;
@@ -149,7 +149,7 @@ export interface CacheRecord {
 
 // 查询缓存详细
 export function getCache() {
-    return request({
+    return axios({
         url: '/monitor/cache',
         method: 'get'
     })
@@ -157,7 +157,7 @@ export function getCache() {
 
 // 查询缓存名称列表
 export function listCacheName() {
-    return request({
+    return axios({
         url: '/monitor/cache/getNames',
         method: 'get'
     })
@@ -165,7 +165,7 @@ export function listCacheName() {
 
 // 查询缓存键名列表
 export function listCacheKey(cacheName: string) {
-    return request({
+    return axios({
         url: `/monitor/cache/getKeys/${cacheName}`,
         method: 'get'
     })
@@ -173,7 +173,7 @@ export function listCacheKey(cacheName: string) {
 
 // 查询缓存内容
 export function getCacheValue(cacheName: string, cacheKey: string) {
-    return request({
+    return axios({
         url: `/monitor/cache/getValue/${cacheName}/${cacheKey}`,
         method: 'get'
     })
@@ -181,7 +181,7 @@ export function getCacheValue(cacheName: string, cacheKey: string) {
 
 // 清理指定名称缓存
 export function clearCacheName(cacheName: string) {
-    return request({
+    return axios({
         url: `/monitor/cache/clearCacheName/${cacheName}`,
         method: 'delete'
     })
@@ -189,7 +189,7 @@ export function clearCacheName(cacheName: string) {
 
 // 清理指定键名缓存
 export function clearCacheKey(cacheKey: string) {
-    return request({
+    return axios({
         url: `/monitor/cache/clearCacheKey/${cacheKey}`,
         method: 'delete'
     })
@@ -197,7 +197,7 @@ export function clearCacheKey(cacheKey: string) {
 
 // 清理全部缓存
 export function clearCacheAll() {
-    return request({
+    return axios({
         url: '/monitor/cache/clearCacheAll',
         method: 'delete'
     })

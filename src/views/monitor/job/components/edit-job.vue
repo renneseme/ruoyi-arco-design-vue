@@ -30,8 +30,8 @@
               label="cron表达式" field="cronExpression" tooltip="Bean调用示例：ryTask.ryParams('ry')
           Class类调用示例：com.ruoyi.quartz.task.RyTask.ryParams('ry')
           参数说明：支持字符串，布尔类型，长整型，浮点型，整型">
-            <cron-input v-model="state.form.cronExpression"></cron-input>
-            <div>{{ state.form.cronExpression }}</div>
+            <a-input v-model="state.form.cronExpression"></a-input>
+            <cron-input v-if="open" v-model="state.form.cronExpression"></cron-input>
           </a-form-item>
         </a-col>
         <a-col :span="12">

@@ -9,7 +9,7 @@
   <a-list :max-height="680" size="small" :scrollbar="true" @reach-bottom="onPageChange(state.queryParams.pageNum)">
     <template #header>
       <a-space align="center" size="small" direction="horizontal" fill>
-        <a-button type="primary" @click="handleAdd">
+        <a-button v-permission="['system:dict:add']" type="primary" @click="handleAdd">
           <template #icon>
             <icon-plus/>
           </template>
@@ -34,7 +34,7 @@
         <div @click="handleDictTypeClick(type)">{{ type.dictName + ' - ' + type.dictType }}</div>
         <template #content>
           <a-doption>
-            <a-button type="text" size="mini" @click="handleUpdate(type)">
+            <a-button v-permission="['system:dict:edit']" type="text" size="mini" @click="handleUpdate(type)">
               <template #icon>
                 <icon-edit/>
               </template>
@@ -42,7 +42,7 @@
             </a-button>
           </a-doption>
           <a-doption>
-            <a-button type="text" size="mini" @click="handleDelete(type)">
+            <a-button v-permission="['system:dict:remove']" type="text" size="mini" @click="handleDelete(type)">
               <template #icon>
                 <icon-delete/>
               </template>

@@ -2,7 +2,7 @@ import type {Router, RouteRecordNormalized} from 'vue-router';
 import NProgress from 'nprogress'; // progress bar
 import usePermission from '@/hooks/permission';
 import {useAppStore, useUserStore} from '@/store';
-import {appRoutes} from '../routes';
+import {appDynamicRoutes, appRoutes,} from '../routes';
 import {NOT_FOUND, WHITE_LIST} from '../constants';
 
 export default function setupPermissionGuard(router: Router) {
@@ -23,7 +23,7 @@ export default function setupPermissionGuard(router: Router) {
       ) {
         await appStore.fetchServerMenuConfig();
       }
-      const serverMenuConfig = [...appStore.appAsyncMenus, ...WHITE_LIST];
+        const serverMenuConfig = [...appStore.appAsyncMenus, ...WHITE_LIST, ...appDynamicRoutes];
 
       let exist = false;
       while (serverMenuConfig.length && !exist) {
@@ -44,7 +44,7 @@ export default function setupPermissionGuard(router: Router) {
       if (permissionsAllow) next();
       else {
         const destination =
-            Permission.findFirstPermissionRoute(appRoutes, userStore.role) ||
+            Permission.findFirstPermissionRoute(appRoutes, userStore.roles) ||
             NOT_FOUND;
         next(destination);
       }

@@ -1,8 +1,8 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 // 查询登录日志列表
 export function listLogininfor(query: any) {
-    return request({
+    return axios({
         url: '/monitor/logininfor/list',
         method: 'get',
         params: query
@@ -11,7 +11,7 @@ export function listLogininfor(query: any) {
 
 // 删除登录日志
 export function delLogininfor(infoId: number | string) {
-    return request({
+    return axios({
         url: `/monitor/logininfor/${infoId}`,
         method: 'delete'
     })
@@ -19,7 +19,7 @@ export function delLogininfor(infoId: number | string) {
 
 // 解锁用户登录状态
 export function unlockLogininfor(userName: string) {
-    return request({
+    return axios({
         url: `/monitor/logininfor/unlock/${userName}`,
         method: 'get'
     })
@@ -27,7 +27,7 @@ export function unlockLogininfor(userName: string) {
 
 // 清空登录日志
 export function cleanLogininfor() {
-    return request({
+    return axios({
         url: '/monitor/logininfor/clean',
         method: 'delete'
     })

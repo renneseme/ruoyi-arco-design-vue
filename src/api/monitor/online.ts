@@ -1,8 +1,19 @@
-import request from '@/utils/request'
+import axios from 'axios';
+
+export interface OnlineRecord {
+    tokenId: string;
+    deptName: string;
+    userName: string;
+    ipaddr: string;
+    loginLocation: string;
+    browser: string;
+    os: string;
+    loginTime: number;
+}
 
 // 查询在线用户列表
 export function listOnline(query: any) {
-    return request({
+    return axios({
         url: '/monitor/online/list',
         method: 'get',
         params: query
@@ -10,8 +21,8 @@ export function listOnline(query: any) {
 }
 
 // 强退用户
-export function forceLogout(tokenId: number) {
-    return request({
+export function forceLogout(tokenId: string) {
+    return axios({
         url: `/monitor/online/${tokenId}`,
         method: 'delete'
     })

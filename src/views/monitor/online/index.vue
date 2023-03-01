@@ -75,6 +75,19 @@
           :size="'medium'"
           @page-change="onPageChange"
       >
+        <template #optional="{ record }">
+          <a-space>
+            <a-button-group>
+              <a-button v-permission="['monitor:online:forceLogout']" type="text" size="mini"
+                        @click="handleForceLogout(record)">
+                <template #icon>
+                  <icon-delete/>
+                </template>
+                强退
+              </a-button>
+            </a-button-group>
+          </a-space>
+        </template>
       </a-table>
     </a-card>
   </div>
@@ -85,7 +98,9 @@
 import useLoading from "@/hooks/loading";
 import {reactive} from "vue";
 import {Pagination} from "@/types/global";
-import {listOnline} from "@/api/monitor/online";
+import {forceLogout, listOnline, OnlineRecord} from "@/api/monitor/online";
+import {Message, Modal} from "@arco-design/web-vue";
+import {delJob} from "@/api/monitor/job";
 
 const {loading, setLoading} = useLoading(true);
 
@@ -151,6 +166,13 @@ const state = reactive({
       slotName: 'loginTime',
       width: 200,
     },
+    {
+      title: '操作',
+      dataIndex: 'optional',
+      slotName: 'optional',
+      fixed: 'right',
+      width: 200,
+    },
   ],
   queryParams: {
     orderByColumn: '',
@@ -198,6 +220,23 @@ fetchListData();
 const onPageChange = (current: number) => {
   pagination.current = current;
   fetchListData();
+};
+
+// 强退
+const handleForceLogout = async (record: OnlineRecord) => {
+  Modal.confirm({
+    titleAlign: 'start',
+    title: '系统提示',
+    content: `是否确认强退名称为"${record.userName}"的用户？`,
+    okText: '确定',
+    cancelText: '取消',
+    onOk: () => {
+      forceLogout(record.tokenId).then(() => {
+        Message.success("删除成功");
+        fetchListData();
+      });
+    },
+  });
 };
 
 </script>

@@ -93,19 +93,20 @@
           <a-col :span="12">
             <a-space>
               <a-space>
-                <a-button status="danger" :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
+                <a-button v-permission="['monitor:operlog:remove']" status="danger"
+                          :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
                   <template #icon>
                     <icon-delete/>
                   </template>
                   删除
                 </a-button>
-                <a-button status="danger" @click="handleClean">
+                <a-button v-permission="['monitor:operlog:remove']" status="danger" @click="handleClean">
                   <template #icon>
                     <icon-delete/>
                   </template>
                   清空
                 </a-button>
-                <a-button status="warning" @click="handleExport">
+                <a-button v-permission="['monitor:operlog:export']" status="warning" @click="handleExport">
                   <template #icon>
                     <icon-download/>
                   </template>
@@ -141,7 +142,7 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleView(record)">
+              <a-button v-permission="['monitor:operlog:query']" type="text" size="mini" @click="handleView(record)">
                 <template #icon>
                   <icon-eye/>
                 </template>
@@ -169,7 +170,7 @@ import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
 import addDateRange from "@/utils/common";
 import {listOperlog, delOperlog, cleanOperlog} from "@/api/monitor/operlog";
-import {download} from "@/utils/request";
+import {download} from "@/api/request";
 import DictTag from "@/components/dict-tag/index.vue";
 import ViewOperlog from "./components/view-operlog.vue";
 

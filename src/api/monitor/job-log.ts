@@ -1,4 +1,4 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 export interface JobLogRecord {
     createBy?: any;
@@ -19,7 +19,7 @@ export interface JobLogRecord {
 
 // 查询调度日志列表
 export function listJobLog(query: any) {
-    return request({
+    return axios({
         url: '/monitor/jobLog/list',
         method: 'get',
         params: query
@@ -28,7 +28,7 @@ export function listJobLog(query: any) {
 
 // 删除调度日志
 export function delJobLog(jobLogId: number | string) {
-    return request({
+    return axios({
         url: `/monitor/jobLog/${jobLogId}`,
         method: 'delete'
     })
@@ -36,7 +36,7 @@ export function delJobLog(jobLogId: number | string) {
 
 // 清空调度日志
 export function cleanJobLog() {
-    return request({
+    return axios({
         url: '/monitor/jobLog/clean',
         method: 'delete'
     })

@@ -1,4 +1,4 @@
-import request from "@/utils/request";
+import axios from 'axios';
 
 export interface PostRecord {
     searchValue?: any;
@@ -18,7 +18,7 @@ export interface PostRecord {
 
 // 查询岗位列表
 export function listPost(query: any) {
-    return request({
+    return axios({
         url: '/system/post/list',
         method: 'get',
         params: query
@@ -27,7 +27,7 @@ export function listPost(query: any) {
 
 // 查询岗位详细
 export function getPost(postId: number) {
-    return request({
+    return axios({
         url: `/system/post/${postId}`,
         method: 'get'
     })
@@ -35,7 +35,7 @@ export function getPost(postId: number) {
 
 // 新增岗位
 export function addPost(data: PostRecord) {
-    return request({
+    return axios({
         url: '/system/post',
         method: 'post',
         data
@@ -44,7 +44,7 @@ export function addPost(data: PostRecord) {
 
 // 修改岗位
 export function updatePost(data: PostRecord) {
-    return request({
+    return axios({
         url: '/system/post',
         method: 'put',
         data
@@ -53,7 +53,7 @@ export function updatePost(data: PostRecord) {
 
 // 删除岗位
 export function delPost(postId: number) {
-    return request({
+    return axios({
         url: `/system/post/${postId}`,
         method: 'delete'
     })

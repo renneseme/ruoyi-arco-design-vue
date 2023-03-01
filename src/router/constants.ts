@@ -1,6 +1,19 @@
 export const WHITE_LIST = [
     {name: 'notFound', children: []},
     {name: 'login', children: []},
+    {name: 'Redirect', children: []},
+    {
+        name: 'dashboard', children: [
+            {name: 'Workplace',},
+            {name: 'DashboardMonitor',},
+        ]
+    },
+    {
+        name: 'user', children: [
+            {name: 'Info',},
+            {name: 'Setting',}
+        ]
+    },
 ];
 
 export const NOT_FOUND = {

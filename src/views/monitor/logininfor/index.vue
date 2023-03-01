@@ -80,25 +80,27 @@
           <a-col :span="12">
             <a-space>
               <a-space>
-                <a-button status="danger" :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
+                <a-button v-permission="['monitor:logininfor:remove']" status="danger"
+                          :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
                   <template #icon>
                     <icon-delete/>
                   </template>
                   删除
                 </a-button>
-                <a-button status="danger" @click="handleClean">
+                <a-button v-permission="['monitor:logininfor:remove']" status="danger" @click="handleClean">
                   <template #icon>
                     <icon-delete/>
                   </template>
                   清空
                 </a-button>
-                <a-button :disabled="state.selectedKeys.length !== 1" @click="handleUnlock">
+                <a-button v-permission="['monitor:logininfor:unlock']" :disabled="state.selectedKeys.length !== 1"
+                          @click="handleUnlock">
                   <template #icon>
                     <icon-unlock/>
                   </template>
                   解锁
                 </a-button>
-                <a-button status="warning" @click="handleExport">
+                <a-button v-permission="['monitor:logininfor:export']" status="warning" @click="handleExport">
                   <template #icon>
                     <icon-download/>
                   </template>
@@ -143,7 +145,7 @@ import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
 import addDateRange from "@/utils/common";
 import {cleanLogininfor, delLogininfor, listLogininfor, unlockLogininfor} from "@/api/monitor/logininfor";
-import {download} from "@/utils/request";
+import {download} from "@/api/request";
 import DictTag from "@/components/dict-tag/index.vue";
 import {TableData} from "@arco-design/web-vue/es/table/interface";
 

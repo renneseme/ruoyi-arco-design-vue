@@ -65,7 +65,7 @@
           <!-- 前置工具栏部分 -->
           <a-col :span="12">
             <a-space>
-              <a-button type="primary" @click="handleAdd(0)">
+              <a-button v-permission="['system:menu:add']" type="primary" @click="handleAdd(0)">
                 <template #icon>
                   <icon-plus/>
                 </template>
@@ -93,6 +93,10 @@
           :bordered="false"
           :size="'medium'"
       >
+        <template #icon="{ record }">
+          <functional-icons v-if="record.icon.includes('Icon')" :icon="record.icon"></functional-icons>
+          <span v-else>{{ record.icon }}</span>
+        </template>
         <template #status="{ record }">
           <a-tag v-if="record.status === '1'" color="red">停用</a-tag>
           <a-tag v-else-if="record.status === '0'" color="blue">正常</a-tag>
@@ -101,19 +105,20 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleAdd(record.menuId)">
+              <a-button v-permission="['system:menu:add']" type="text" size="mini" @click="handleAdd(record.menuId)">
                 <template #icon>
                   <icon-plus/>
                 </template>
                 新增
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.menuId)">
+              <a-button v-permission="['system:menu:edit']" type="text" size="mini"
+                        @click="handleUpdate(record.menuId)">
                 <template #icon>
                   <icon-edit/>
                 </template>
                 修改
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+              <a-button v-permission="['system:menu:remove']" type="text" size="mini" @click="handleDelete(record)">
                 <template #icon>
                   <icon-delete/>
                 </template>
@@ -125,8 +130,11 @@
       </a-table>
     </a-card>
   </div>
-  <edit-menu v-model:id="state.currentId" v-model:parent-id="state.currentParentId" v-model:visible="state.editVisible"
-             @refresh-data-list="fetchMenuData"></edit-menu>
+  <edit-menu
+      v-model:id="state.currentId"
+      v-model:parent-id="state.currentParentId"
+      v-model:visible="state.editVisible"
+      @refresh-data-list="fetchMenuData"></edit-menu>
 </template>
 
 <script lang="ts" setup>
@@ -136,6 +144,7 @@ import {getDicts} from "@/api/system/dict-data";
 import useLoading from "@/hooks/loading";
 import {delMenu, listMenu, MenuRecord} from "@/api/system/menu";
 import {Message, Modal} from "@arco-design/web-vue";
+import FunctionalIcons from '@/components/functional-icons/index.vue';
 import EditMenu from "./components/edit-menu.vue";
 
 // 定义页面加载中效果变量

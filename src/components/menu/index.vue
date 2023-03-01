@@ -98,7 +98,7 @@ export default defineComponent({
           _route.forEach((element) => {
             // This is demo, modify nodes as needed
             const icon = element?.meta?.icon
-                ? () => h(compile(`<${element?.meta?.icon}/>`))
+                ? () => h(compile(element?.meta?.icon?.includes('Icon') ? `<${element?.meta?.icon}/>` : '<icon-menu/>'))
                 : null;
             const node =
                 element?.children && element?.children.length !== 0 ? (
@@ -106,7 +106,7 @@ export default defineComponent({
                         key={element?.name}
                         v-slots={{
                           icon,
-                          title: () => h(compile(t(element?.meta?.locale || ''))),
+                          title: () => h(compile(element?.meta?.locale ? t(element?.meta?.locale || '') : element?.meta?.title as string)),
                         }}
                     >
                       {travel(element?.children)}
@@ -117,7 +117,7 @@ export default defineComponent({
                         v-slots={{icon}}
                         onClick={() => goto(element)}
                     >
-                      {t(element?.meta?.locale || '')}
+                      {element?.meta?.locale ? t(element?.meta?.locale || '') : element?.meta?.title as string}
                     </a-menu-item>
                 );
             nodes.push(node as never);

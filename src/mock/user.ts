@@ -65,7 +65,7 @@ setupMock({
     });
 
     // 用户的服务端菜单
-    Mock.mock(new RegExp('/getRouters'), () => {
+    Mock.mock(new RegExp('/getRouters1'), () => {
       const menuList = [
         {
           path: '/dashboard',

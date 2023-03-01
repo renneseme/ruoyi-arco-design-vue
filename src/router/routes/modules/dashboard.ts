@@ -22,16 +22,15 @@ const DASHBOARD: AppRouteRecordRaw = {
         roles: ['*'],
       },
     },
-
     {
-      path: 'monitor',
-      name: 'Monitor',
-      component: () => import('@/views/dashboard/monitor/index.vue'),
-      meta: {
-        locale: 'menu.dashboard.monitor',
-        requiresAuth: true,
-        roles: ['admin'],
-      },
+        path: 'dashboard-monitor',
+        name: 'DashboardMonitor',
+        component: () => import('@/views/dashboard/monitor/index.vue'),
+        meta: {
+            locale: 'menu.dashboard.monitor',
+            requiresAuth: true,
+            roles: ['*'],
+        },
     },
   ],
 };

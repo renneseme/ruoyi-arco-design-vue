@@ -1,7 +1,7 @@
 import {AppRouteRecordRaw} from "@/router/routes/types";
 import {DEFAULT_LAYOUT} from "@/router/routes/base";
 
-const ROLE_AUTH: AppRouteRecordRaw = {
+const AUTH_ROLE: AppRouteRecordRaw = {
     path: '/system/user-auth',
     component: DEFAULT_LAYOUT,
     meta: {
@@ -21,4 +21,4 @@ const ROLE_AUTH: AppRouteRecordRaw = {
     ],
 }
 
-export default ROLE_AUTH;
+export default AUTH_ROLE;

@@ -1,4 +1,4 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 export interface LoginData {
     username: string;
@@ -15,7 +15,7 @@ export interface CodeImg {
 
 // 登录方法
 export function login(data: LoginData) {
-    return request({
+    return axios({
         url: '/login',
         headers: {
             isToken: false
@@ -27,7 +27,7 @@ export function login(data: LoginData) {
 
 // 注册方法
 export function register(data: any) {
-    return request({
+    return axios({
         url: '/register',
         headers: {
             isToken: false
@@ -39,7 +39,7 @@ export function register(data: any) {
 
 // 获取用户详细信息
 export function getInfo() {
-    return request({
+    return axios({
         url: '/getInfo',
         method: 'get'
     })
@@ -47,7 +47,7 @@ export function getInfo() {
 
 // 退出方法
 export function logout() {
-    return request({
+    return axios({
         url: '/logout',
         method: 'post'
     })
@@ -55,7 +55,7 @@ export function logout() {
 
 // 获取验证码
 export function getCodeImg() {
-    return request({
+    return axios({
         url: '/captchaImage',
         headers: {
             isToken: false

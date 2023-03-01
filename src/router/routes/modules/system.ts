@@ -19,7 +19,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.user',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -29,7 +29,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.role',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -39,7 +39,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.menu',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -49,7 +49,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.dept',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -59,7 +59,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.post',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -69,7 +69,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.dict',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -79,7 +79,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.config',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -89,7 +89,7 @@ const SYSTEM: AppRouteRecordRaw = {
           meta: {
               locale: 'menu.system.notice',
               requiresAuth: true,
-              roles: ['admin'],
+              roles: ['*'],
           },
       },
       {
@@ -105,22 +105,22 @@ const SYSTEM: AppRouteRecordRaw = {
           children: [
               {
                   path: 'operlog',
-                  name: 'operlog',
+                  name: 'Operlog',
                   component: () => import('@/views/monitor/operlog/index.vue'),
                   meta: {
                       locale: 'menu.system.operlog',
                       requiresAuth: true,
-                      roles: ['admin'],
+                      roles: ['*'],
                   },
               },
               {
                   path: 'logininfor',
-                  name: 'logininfor',
+                  name: 'Logininfor',
                   component: () => import('@/views/monitor/logininfor/index.vue'),
                   meta: {
                       locale: 'menu.system.logininfor',
                       requiresAuth: true,
-                      roles: ['admin'],
+                      roles: ['*'],
                   },
               },
           ]

@@ -148,14 +148,6 @@
           </a-avatar>
           <template #content>
             <a-doption>
-              <a-space @click="switchRoles">
-                <icon-tag/>
-                <span>
-                  {{ $t('messageBox.switchRoles') }}
-                </span>
-              </a-space>
-            </a-doption>
-            <a-doption>
               <a-space @click="$router.push({ name: 'Info' })">
                 <icon-user/>
                 <span>
@@ -188,7 +180,6 @@
 
 <script lang="ts" setup>
 import {computed, inject, ref} from 'vue';
-import {Message} from '@arco-design/web-vue';
 import {useDark, useFullscreen, useToggle} from '@vueuse/core';
 import {useAppStore, useUserStore} from '@/store';
 import {LOCALE_OPTIONS} from '@/locale';
@@ -203,7 +194,7 @@ const {changeLocale} = useLocale();
 const {isFullscreen, toggle: toggleFullScreen} = useFullscreen();
 const locales = [...LOCALE_OPTIONS];
 const avatar = computed(() => {
-  return userStore.avatar;
+  return userStore.user.avatar;
 });
 const theme = computed(() => {
   return appStore.theme;
@@ -247,10 +238,7 @@ const setDropDownVisible = () => {
   });
   triggerBtn.value.dispatchEvent(event);
 };
-const switchRoles = async () => {
-  const res = await userStore.switchRoles();
-  Message.success(res as string);
-};
+
 const toggleDrawerMenu = inject('toggleDrawerMenu') as () => void;
 </script>
 

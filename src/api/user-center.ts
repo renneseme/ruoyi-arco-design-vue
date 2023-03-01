@@ -82,10 +82,14 @@ export function queryCertification() {
 export function userUploadApi(
     data: FormData,
     config: {
-      controller: AbortController;
-      onUploadProgress?: (progressEvent: any) => void;
+        controller: AbortController;
+        onUploadProgress?: (progressEvent: any) => void;
     }
 ) {
-  // const controller = new AbortController();
-  return axios.post('/api/user/upload', data, config);
+    // const controller = new AbortController();
+    return axios.post('/system/user/profile/avatar', data, config);
+}
+
+export function getUserProfile() {
+    return axios.get('/system/user/profile');
 }

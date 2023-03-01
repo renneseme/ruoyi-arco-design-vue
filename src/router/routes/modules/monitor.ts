@@ -19,7 +19,7 @@ const monitor: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.monitor.online',
                 requiresAuth: true,
-                roles: ['admin'],
+                roles: ['*'],
             },
         },
         {
@@ -29,7 +29,7 @@ const monitor: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.monitor.job',
                 requiresAuth: true,
-                roles: ['admin'],
+                roles: ['*'],
             },
         },
         {
@@ -39,7 +39,7 @@ const monitor: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.monitor.druid',
                 requiresAuth: true,
-                roles: ['admin'],
+                roles: ['*'],
             },
         },
         {
@@ -49,7 +49,7 @@ const monitor: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.monitor.server',
                 requiresAuth: true,
-                roles: ['admin'],
+                roles: ['*'],
             },
         },
         {
@@ -59,7 +59,7 @@ const monitor: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.monitor.cache-info',
                 requiresAuth: true,
-                roles: ['admin'],
+                roles: ['*'],
             },
         },
         {
@@ -69,7 +69,7 @@ const monitor: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.monitor.cache-data',
                 requiresAuth: true,
-                roles: ['admin'],
+                roles: ['*'],
             },
         },
     ],

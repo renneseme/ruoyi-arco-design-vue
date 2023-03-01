@@ -24,7 +24,15 @@
         </a-col>
         <a-col v-if="state.form.menuType !== 'F'" :span="24">
           <a-form-item label="菜单图标" field="icon">
-            <a-input v-model="state.form.icon" placeholder="点击选择图标"/>
+            <icon-picker v-model:icon="state.form.icon">
+              <template #iconSelect>
+                <a-input v-model="state.form.icon">
+                  <template #prefix>
+                    <functional-icons :icon="state.form.icon"></functional-icons>
+                  </template>
+                </a-input>
+              </template>
+            </icon-picker>
           </a-form-item>
         </a-col>
         <a-col :span="12">
@@ -110,6 +118,8 @@ import {computed, reactive, ref, watch} from "vue";
 import {Form, Message} from "@arco-design/web-vue";
 import {addMenu, getMenu, listMenu, updateMenu} from "@/api/system/menu";
 import {getDicts} from "@/api/system/dict-data";
+import FunctionalIcons from '@/components/functional-icons/index.vue';
+import IconPicker from '@sanqi377/arco-vue-icon-picker';
 
 const props = defineProps({
   visible: {

@@ -79,13 +79,13 @@
           <!-- 前置工具栏部分 -->
           <a-col :span="12">
             <a-space>
-              <a-button type="primary" @click="handleAdd">
+              <a-button v-permission="['monitor:job:add']" type="primary" @click="handleAdd">
                 <template #icon>
                   <icon-plus/>
                 </template>
                 新建
               </a-button>
-              <a-button @click="handleJobLog(0)">
+              <a-button v-permission="['monitor:job:query']" @click="handleJobLog(0)">
                 <template #icon>
                   <icon-file/>
                 </template>
@@ -120,20 +120,20 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.jobId)">
+              <a-button v-permission="['monitor:job:edit']" type="text" size="mini" @click="handleUpdate(record.jobId)">
                 <template #icon>
                   <icon-edit/>
                 </template>
                 修改
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+              <a-button v-permission="['monitor:job:remove']" type="text" size="mini" @click="handleDelete(record)">
                 <template #icon>
                   <icon-delete/>
                 </template>
                 删除
               </a-button>
               <a-dropdown trigger="hover">
-                <a-button v-permission="['admin']" type="text" size="mini">
+                <a-button v-permission="['monitor:job:changeStatus', 'monitor:job:query']" type="text" size="mini">
                   <template #icon>
                     <icon-double-right/>
                   </template>
@@ -142,7 +142,7 @@
                 <template #content>
                   <a-doption>
                     <a-button
-                        v-permission="['admin']"
+                        v-permission="['monitor:job:changeStatus']"
                         type="text" size="mini"
                         @click="handleRun(record)">
                       <template #icon>
@@ -153,7 +153,7 @@
                   </a-doption>
                   <a-doption>
                     <a-button
-                        v-permission="['admin']"
+                        v-permission="['monitor:job:query']"
                         type="text" size="mini"
                         @click="handleView(record)">
                       <template #icon>
@@ -164,7 +164,7 @@
                   </a-doption>
                   <a-doption>
                     <a-button
-                        v-permission="['admin']"
+                        v-permission="['monitor:job:query']"
                         type="text" size="mini"
                         @click="handleJobLog(record.jobId)">
                       <template #icon>

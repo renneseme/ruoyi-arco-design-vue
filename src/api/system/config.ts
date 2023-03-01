@@ -1,4 +1,4 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 export interface ConfigRecord {
     createBy?: string;
@@ -15,7 +15,7 @@ export interface ConfigRecord {
 
 // 查询参数列表
 export function listConfig(query: any) {
-    return request({
+    return axios({
         url: '/system/config/list',
         method: 'get',
         params: query
@@ -24,7 +24,7 @@ export function listConfig(query: any) {
 
 // 查询参数详细
 export function getConfig(configId: number) {
-    return request({
+    return axios({
         url: `/system/config/${configId}`,
         method: 'get'
     })
@@ -32,7 +32,7 @@ export function getConfig(configId: number) {
 
 // 根据参数键名查询参数值
 export function getConfigKey(configKey: string) {
-    return request({
+    return axios({
         url: `/system/config/configKey/${configKey}`,
         method: 'get'
     })
@@ -40,7 +40,7 @@ export function getConfigKey(configKey: string) {
 
 // 新增参数配置
 export function addConfig(data: ConfigRecord) {
-    return request({
+    return axios({
         url: '/system/config',
         method: 'post',
         data
@@ -49,7 +49,7 @@ export function addConfig(data: ConfigRecord) {
 
 // 修改参数配置
 export function updateConfig(data: ConfigRecord) {
-    return request({
+    return axios({
         url: '/system/config',
         method: 'put',
         data
@@ -58,7 +58,7 @@ export function updateConfig(data: ConfigRecord) {
 
 // 删除参数配置
 export function delConfig(configId: number) {
-    return request({
+    return axios({
         url: `/system/config/${configId}`,
         method: 'delete'
     })
@@ -66,7 +66,7 @@ export function delConfig(configId: number) {
 
 // 刷新参数缓存
 export function refreshCache() {
-    return request({
+    return axios({
         url: '/system/config/refreshCache',
         method: 'delete'
     })

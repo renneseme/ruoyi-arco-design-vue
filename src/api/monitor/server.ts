@@ -1,4 +1,4 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 interface SysFile {
     dirName: string;
@@ -58,7 +58,7 @@ export interface ServerRecord {
 
 // 获取服务信息
 export function getServer() {
-    return request({
+    return axios({
         url: '/monitor/server',
         method: 'get'
     })

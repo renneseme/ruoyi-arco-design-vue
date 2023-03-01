@@ -166,7 +166,7 @@ import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
 import addDateRange from "@/utils/common";
 import {cleanJobLog, delJobLog, listJobLog} from "@/api/monitor/job-log";
-import {download} from "@/utils/request";
+import {download} from "@/api/request";
 import {useRouter} from "vue-router";
 import {getJob} from "@/api/monitor/job";
 import {useTabBarStore} from "@/store";

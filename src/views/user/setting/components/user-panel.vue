@@ -64,28 +64,28 @@ const userStore = useUserStore();
 const file = {
   uid: '-2',
   name: 'avatar.png',
-  url: userStore.avatar,
+  url: userStore.user.avatar,
 };
 const renderData = [
   {
     label: 'userSetting.label.name',
-    value: userStore.name,
+    value: userStore.user.nickName,
   },
   {
     label: 'userSetting.label.certification',
-    value: userStore.certification,
+    value: '已认证',
   },
   {
     label: 'userSetting.label.accountId',
-    value: userStore.accountId,
+    value: userStore.user.userId,
   },
   {
     label: 'userSetting.label.phone',
-    value: userStore.phone,
+    value: userStore.user.phonenumber,
   },
   {
     label: 'userSetting.label.registrationDate',
-    value: userStore.registrationDate,
+    value: userStore.user.createTime,
   },
 ] as DescData[];
 const fileList = ref<FileItem[]>([file]);

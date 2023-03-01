@@ -93,13 +93,13 @@
             <!-- 前置工具栏部分 -->
             <a-col :span="12">
               <a-space>
-                <a-button type="primary" @click="handleAdd">
+                <a-button v-permission="['system:user:add']" type="primary" @click="handleAdd">
                   <template #icon>
                     <icon-plus/>
                   </template>
                   新建
                 </a-button>
-                <a-upload action="/">
+                <a-upload v-permission="['system:user:import']" action="/">
                   <template #upload-button>
                     <a-button> 导入</a-button>
                   </template>
@@ -111,11 +111,11 @@
                 :span="12"
                 style="display: flex; align-items: center; justify-content: end"
             >
-              <a-button @click="handleExport">
-                  <template #icon>
-                      <icon-download/>
-                  </template>
-                  下载
+              <a-button v-permission="['system:user:export']" @click="handleExport">
+                <template #icon>
+                  <icon-download/>
+                </template>
+                下载
               </a-button>
               <a-tooltip :content="$t('searchTable.actions.refresh')">
                 <div class="action-icon" @click="search"
@@ -203,29 +203,30 @@
             <template #optional="{ record }">
               <a-space v-if="record.userId !== 1">
                 <a-button-group>
-                  <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.userId)">
+                  <a-button v-permission="['system:user:edit']" type="text" size="mini"
+                            @click="handleUpdate(record.userId)">
                     <template #icon>
-                        <icon-edit/>
+                      <icon-edit/>
                     </template>
-                      修改
+                    修改
                   </a-button>
-                    <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
-                        <template #icon>
-                            <icon-delete/>
-                        </template>
-                        删除
-                    </a-button>
+                  <a-button v-permission="['system:user:remove']" type="text" size="mini" @click="handleDelete(record)">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                     <a-dropdown trigger="hover">
-                        <a-button v-permission="['admin']" type="text" size="mini">
-                            <template #icon>
-                                <icon-double-right/>
-                            </template>
-                            更多
-                        </a-button>
+                      <a-button v-permission="['system:user:resetPwd', 'system:user:edit']" type="text" size="mini">
+                        <template #icon>
+                          <icon-double-right/>
+                        </template>
+                        更多
+                      </a-button>
                         <template #content>
                           <a-doption>
                             <a-button
-                                v-permission="['admin']"
+                                v-permission="['system:user:resetPwd']"
                                 type="text" size="mini"
                                 @click="handleResetPwd(record)">
                               <template #icon>
@@ -236,7 +237,7 @@
                           </a-doption>
                           <a-doption>
                             <a-button
-                                v-permission="['admin']"
+                                v-permission="['system:user:edit']"
                                 type="text" size="mini"
                                 @click="handleAuthRole(record)">
                               <template #icon>
@@ -275,7 +276,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import {TableColumnData} from '@arco-design/web-vue/es/table/interface';
 import {Pagination} from '@/types/global';
 import addDateRange from '@/utils/common';
-import {download} from '@/utils/request';
+import {download} from '@/api/request';
 import {useRouter} from 'vue-router';
 import DeptTree from './components/dept-tree.vue';
 import EditUser from './components/edit-user.vue';
@@ -283,7 +284,6 @@ import ResetPassword from './components/reset-password.vue';
 
 type SizeProps = 'mini' | 'small' | 'medium' | 'large';
 type Column = TableColumnData & { checked?: true };
-const router = useRouter();
 
 const basePagination: Pagination = {
   current: 1,
@@ -463,6 +463,7 @@ const handleResetPwd = (row: any) => {
   pwdResetVisible.value = true;
 }
 
+const router = useRouter();
 // 重置密码
 const handleAuthRole = (record: any) => {
   const {userId} = record;

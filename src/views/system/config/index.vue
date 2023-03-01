@@ -79,7 +79,7 @@
           <!-- 前置工具栏部分 -->
           <a-col :span="12">
             <a-space>
-              <a-button type="primary" @click="handleAdd">
+              <a-button v-permission="['system:config:add']" type="primary" @click="handleAdd">
                 <template #icon>
                   <icon-plus/>
                 </template>
@@ -108,13 +108,14 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.configId)">
+              <a-button v-permission="['system:config:edit']" type="text" size="mini"
+                        @click="handleUpdate(record.configId)">
                 <template #icon>
                   <icon-edit/>
                 </template>
                 修改
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+              <a-button v-permission="['system:config:remove']" type="text" size="mini" @click="handleDelete(record)">
                 <template #icon>
                   <icon-delete/>
                 </template>
