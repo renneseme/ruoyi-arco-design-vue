@@ -1,10 +1,8 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.monitor', 'menu.monitor.druid']"></Breadcrumb>
-
+    <Breadcrumb :items="['系统监控', '数据监控']"></Breadcrumb>
     <i-frame :src="state.url"></i-frame>
-
   </div>
 </template>
 

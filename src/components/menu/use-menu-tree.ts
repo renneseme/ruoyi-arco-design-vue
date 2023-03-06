@@ -3,14 +3,13 @@ import {RouteRecordNormalized, RouteRecordRaw} from 'vue-router';
 import usePermission from '@/hooks/permission';
 import {useAppStore} from '@/store';
 import appClientMenus from '@/router/app-menus';
-import dashboardMenus from '@/router/app-menus/dashboard';
 
 export default function useMenuTree() {
   const permission = usePermission();
   const appStore = useAppStore();
   const appRoute = computed(() => {
     if (appStore.menuFromServer) {
-      return [...dashboardMenus, ...appStore.appAsyncMenus];
+      return [...appStore.appAsyncMenus];
     }
     return appClientMenus;
   });

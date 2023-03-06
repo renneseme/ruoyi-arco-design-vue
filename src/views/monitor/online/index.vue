@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.monitor', 'menu.monitor.online']"></Breadcrumb>
+    <Breadcrumb :items="['系统监控', '在线用户']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"
@@ -78,8 +78,9 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['monitor:online:forceLogout']" type="text" size="mini"
-                        @click="handleForceLogout(record)">
+              <a-button
+                  v-permission="['monitor:online:forceLogout']" type="text" size="mini"
+                  @click="handleForceLogout(record)">
                 <template #icon>
                   <icon-delete/>
                 </template>
@@ -120,7 +121,7 @@ const state = reactive({
       dataIndex: 'tokenId',
       slotName: 'tokenId',
       tooltip: {position: 'right'},
-      width: 250,
+      width: 300,
     },
     {
       title: '用户名称',

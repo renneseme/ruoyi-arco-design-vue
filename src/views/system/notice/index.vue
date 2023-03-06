@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.notice']"></Breadcrumb>
+    <Breadcrumb :items="['系统管理', '通知管理']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"

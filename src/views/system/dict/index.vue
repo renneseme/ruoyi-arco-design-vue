@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.dict']"/>
+    <Breadcrumb :items="['系统管理', '字典管理']"/>
     <a-row>
       <!-- 左侧字典类型布局-->
       <a-col :span="6">

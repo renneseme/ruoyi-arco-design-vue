@@ -3,8 +3,9 @@ export default {
     name: 'faq',
     meta: {
         locale: 'menu.faq',
+        title: '常见问题',
         icon: 'icon-question-circle',
         requiresAuth: true,
-        order: 9,
+        order: 11,
     },
 };

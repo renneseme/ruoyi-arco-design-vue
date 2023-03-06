@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.post']"></Breadcrumb>
+    <Breadcrumb :items="['系统管理', '岗位管理']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"
@@ -105,8 +105,8 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['system:post:edit']" type="text" size="mini"
-                        @click="handleUpdate(record.postId)">
+              <a-button
+                  v-permission="['system:post:edit']" type="text" size="mini" @click="handleUpdate(record.postId)">
                 <template #icon>
                   <icon-edit/>
                 </template>

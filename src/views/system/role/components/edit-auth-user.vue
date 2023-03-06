@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.role', 'menu.system.auth-user']"/>
+    <Breadcrumb :items="['系统管理', '角色管理', '分配用户']"/>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"

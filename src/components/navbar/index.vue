@@ -21,7 +21,7 @@
     </div>
     <ul class="right-side">
       <li>
-        <a-tooltip :content="$t('settings.search')">
+        <a-tooltip :content="'搜索'">
           <a-button class="nav-btn" type="outline" :shape="'circle'">
             <template #icon>
               <icon-search/>
@@ -30,37 +30,11 @@
         </a-tooltip>
       </li>
       <li>
-        <a-tooltip :content="$t('settings.language')">
-          <a-button
-              class="nav-btn"
-              type="outline"
-              :shape="'circle'"
-              @click="setDropDownVisible"
-          >
-            <template #icon>
-              <icon-language/>
-            </template>
-          </a-button>
-        </a-tooltip>
-        <a-dropdown trigger="click" @select="changeLocale as any">
-          <div ref="triggerBtn" class="trigger-btn"></div>
-          <template #content>
-            <a-doption
-                v-for="item in locales"
-                :key="item.value"
-                :value="item.value"
-            >
-              {{ item.label }}
-            </a-doption>
-          </template>
-        </a-dropdown>
-      </li>
-      <li>
         <a-tooltip
             :content="
             theme === 'light'
-              ? $t('settings.navbar.theme.toDark')
-              : $t('settings.navbar.theme.toLight')
+              ? '点击切换为暗黑模式'
+              : '点击切换为亮色模式'
           "
         >
           <a-button
@@ -77,7 +51,7 @@
         </a-tooltip>
       </li>
       <li>
-        <a-tooltip :content="$t('settings.navbar.alerts')">
+        <a-tooltip :content="'消息通知'">
           <div class="message-box-trigger">
             <a-badge :count="9" dot>
               <a-button
@@ -107,8 +81,8 @@
         <a-tooltip
             :content="
             isFullscreen
-              ? $t('settings.navbar.screen.toExit')
-              : $t('settings.navbar.screen.toFull')
+              ? '点击退出全屏模式'
+              : '点击切换全屏模式'
           "
         >
           <a-button
@@ -125,7 +99,7 @@
         </a-tooltip>
       </li>
       <li>
-        <a-tooltip :content="$t('settings.title')">
+        <a-tooltip :content="'页面配置'">
           <a-button
               class="nav-btn"
               type="outline"
@@ -151,7 +125,7 @@
               <a-space @click="$router.push({ name: 'Info' })">
                 <icon-user/>
                 <span>
-                  {{ $t('messageBox.userCenter') }}
+                  {{ '用户中心' }}
                 </span>
               </a-space>
             </a-doption>
@@ -159,7 +133,7 @@
               <a-space @click="$router.push({ name: 'Setting' })">
                 <icon-settings/>
                 <span>
-                  {{ $t('messageBox.userSettings') }}
+                  {{ '用户设置' }}
                 </span>
               </a-space>
             </a-doption>
@@ -167,7 +141,7 @@
               <a-space @click="handleLogout">
                 <icon-export/>
                 <span>
-                  {{ $t('messageBox.logout') }}
+                  {{ '退出登录' }}
                 </span>
               </a-space>
             </a-doption>
@@ -182,17 +156,13 @@
 import {computed, inject, ref} from 'vue';
 import {useDark, useFullscreen, useToggle} from '@vueuse/core';
 import {useAppStore, useUserStore} from '@/store';
-import {LOCALE_OPTIONS} from '@/locale';
-import useLocale from '@/hooks/locale';
 import useUser from '@/hooks/user';
 import MessageBox from '../message-box/index.vue';
 
 const appStore = useAppStore();
 const userStore = useUserStore();
 const {logout} = useUser();
-const {changeLocale} = useLocale();
 const {isFullscreen, toggle: toggleFullScreen} = useFullscreen();
-const locales = [...LOCALE_OPTIONS];
 const avatar = computed(() => {
   return userStore.user.avatar;
 });
@@ -229,14 +199,6 @@ const setPopoverVisible = () => {
 };
 const handleLogout = () => {
   logout();
-};
-const setDropDownVisible = () => {
-  const event = new MouseEvent('click', {
-    view: window,
-    bubbles: true,
-    cancelable: true,
-  });
-  triggerBtn.value.dispatchEvent(event);
 };
 
 const toggleDrawerMenu = inject('toggleDrawerMenu') as () => void;

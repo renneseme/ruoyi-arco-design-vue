@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.logininfor']"></Breadcrumb>
+    <Breadcrumb :items="['系统管理', '登陆日志']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"
@@ -80,8 +80,9 @@
           <a-col :span="12">
             <a-space>
               <a-space>
-                <a-button v-permission="['monitor:logininfor:remove']" status="danger"
-                          :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
+                <a-button
+                    v-permission="['monitor:logininfor:remove']" status="danger"
+                    :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
                   <template #icon>
                     <icon-delete/>
                   </template>
@@ -93,8 +94,9 @@
                   </template>
                   清空
                 </a-button>
-                <a-button v-permission="['monitor:logininfor:unlock']" :disabled="state.selectedKeys.length !== 1"
-                          @click="handleUnlock">
+                <a-button
+                    v-permission="['monitor:logininfor:unlock']" :disabled="state.selectedKeys.length !== 1"
+                    @click="handleUnlock">
                   <template #icon>
                     <icon-unlock/>
                   </template>
