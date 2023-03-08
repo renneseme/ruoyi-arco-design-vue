@@ -1,40 +1,42 @@
 import axios from 'axios';
-import type {RouteRecordNormalized} from 'vue-router';
-import {UserState} from '@/store/modules/user/types';
+import {RouteRecordNormalized} from "vue-router";
+import {UserAction} from "@/store/modules/user/types";
 
 export interface LoginData {
-  username: string;
-  password: string;
-  code: string;
-  uuid: string;
+    username: string;
+    password: string;
+    code: string;
+    uuid: string;
 }
 
 export interface LoginRes {
-  token: string;
+    token: string;
 }
 
 export function login(data: LoginData) {
-  return axios.post<LoginRes>('/login', data);
+    return axios({
+        method: 'post',
+        url: '/login',
+        data
+    });
 }
 
 export function logout() {
-  return axios.post<LoginRes>('/logout');
-}
-
-export interface CodeImg {
-  img: string;
-  uuid: string;
-  captchaEnabled: boolean;
-}
-
-export function getCodeImg() {
-  return axios.get<CodeImg>('/captchaImage');
+    return axios('/logout');
 }
 
 export function getUserInfo() {
-  return axios.post<UserState>('/api/user/info');
+    return axios.get<UserAction>('/getInfo');
 }
 
 export function getMenuList() {
-  return axios.get<RouteRecordNormalized[]>('/getRouters');
+    return axios.get<RouteRecordNormalized[]>('/getRouters');
 }
+
+//
+// export function getMenuList() {
+//   return axios({
+//     url: '/getRouters',
+//     method: 'get'
+//   });
+// }

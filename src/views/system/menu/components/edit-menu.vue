@@ -24,7 +24,15 @@
         </a-col>
         <a-col v-if="state.form.menuType !== 'F'" :span="24">
           <a-form-item label="菜单图标" field="icon">
-            <a-input v-model="state.form.icon" placeholder="点击选择图标"/>
+            <icon-picker v-model:icon="state.form.icon">
+              <template #iconSelect>
+                <a-input v-model="state.form.icon">
+                  <template #prefix>
+                    <functional-icons :icon="state.form.icon"></functional-icons>
+                  </template>
+                </a-input>
+              </template>
+            </icon-picker>
           </a-form-item>
         </a-col>
         <a-col :span="12">
@@ -56,8 +64,8 @@
           </a-form-item>
         </a-col>
         <a-col v-if="state.form.menuType !== 'M'" :span="12">
-          <a-form-item label="权限字符" field="perms"
-                       tooltip="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasPermi('system:user:list')`)">
+          <a-form-item
+              label="权限字符" field="perms" tooltip="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasPermi('system:user:list')`)">
             <a-input v-model="state.form.perms" placeholder="请输入权限标识" maxlength="100"/>
           </a-form-item>
         </a-col>
@@ -110,6 +118,8 @@ import {computed, reactive, ref, watch} from "vue";
 import {Form, Message} from "@arco-design/web-vue";
 import {addMenu, getMenu, listMenu, updateMenu} from "@/api/system/menu";
 import {getDicts} from "@/api/system/dict-data";
+import FunctionalIcons from '@/components/functional-icons/index.vue';
+import IconPicker from '@sanqi377/arco-vue-icon-picker';
 
 const props = defineProps({
   visible: {
@@ -223,6 +233,7 @@ const handleConfirm = () => {
           emits('update:visible', false);
           emits('update:parentId', 0);
           emits('refreshDataList');
+          reset();
         });
       } else {
         addMenu(state.form).then(() => {
@@ -230,6 +241,7 @@ const handleConfirm = () => {
           emits('update:visible', false);
           emits('update:parentId', 0);
           emits('refreshDataList');
+          reset();
         });
       }
     }
@@ -255,7 +267,8 @@ watch(
         reset();
         state.form.parentId = props.parentId;
       }
-    }, {immediate: true}
+    },
+    {immediate: true}
 )
 watch(
     () => props.parentId,

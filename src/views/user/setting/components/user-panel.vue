@@ -34,10 +34,10 @@
           textAlign: 'left',
         }"
       >
-        <template #label="{ label }">{{ $t(label) }} :</template>
+        <template #label="{ label }">{{ label }} :</template>
         <template #value="{ value, data }">
           <a-tag
-              v-if="data.label === 'userSetting.label.certification'"
+              v-if="data.label === '实名认证'"
               color="green"
               size="small"
           >
@@ -64,28 +64,28 @@ const userStore = useUserStore();
 const file = {
   uid: '-2',
   name: 'avatar.png',
-  url: userStore.avatar,
+  url: userStore.user.avatar,
 };
 const renderData = [
   {
-    label: 'userSetting.label.name',
-    value: userStore.name,
+    label: '用户名',
+    value: userStore.user.nickName,
   },
   {
-    label: 'userSetting.label.certification',
-    value: userStore.certification,
+    label: '实名认证',
+    value: '已认证',
   },
   {
-    label: 'userSetting.label.accountId',
-    value: userStore.accountId,
+    label: '账号ID',
+    value: userStore.user.userId,
   },
   {
-    label: 'userSetting.label.phone',
-    value: userStore.phone,
+    label: '手机号码',
+    value: userStore.user.phonenumber,
   },
   {
-    label: 'userSetting.label.registrationDate',
-    value: userStore.registrationDate,
+    label: '注册时间',
+    value: userStore.user.createTime,
   },
 ] as DescData[];
 const fileList = ref<FileItem[]>([file]);
@@ -117,7 +117,6 @@ const customRequest = (options: RequestOption) => {
 
     try {
       // https://github.com/axios/axios/issues/1630
-      // https://github.com/nuysoft/Mock/issues/127
 
       const res = await userUploadApi(formData, {
         controller,

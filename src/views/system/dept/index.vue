@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.dept']"></Breadcrumb>
+    <Breadcrumb :items="['系统管理', '部门管理']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"
@@ -65,7 +65,7 @@
           <!-- 前置工具栏部分 -->
           <a-col :span="12">
             <a-space>
-              <a-button type="primary" @click="handleAdd(0)">
+              <a-button v-permission="['system:dept:add']" type="primary" @click="handleAdd(0)">
                 <template #icon>
                   <icon-plus/>
                 </template>
@@ -101,19 +101,20 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleAdd(record.deptId)">
+              <a-button v-permission="['system:dept:add']" type="text" size="mini" @click="handleAdd(record.deptId)">
                 <template #icon>
                   <icon-plus/>
                 </template>
                 新增
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.deptId)">
+              <a-button
+                  v-permission="['system:dept:edit']" type="text" size="mini" @click="handleUpdate(record.deptId)">
                 <template #icon>
                   <icon-edit/>
                 </template>
                 修改
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+              <a-button v-permission="['system:dept:remove']" type="text" size="mini" @click="handleDelete(record)">
                 <template #icon>
                   <icon-delete/>
                 </template>
@@ -125,8 +126,12 @@
       </a-table>
     </a-card>
   </div>
-  <edit-dept v-model:id="state.currentId" v-model:parent-id="state.currentParentId" v-model:visible="state.editVisible"
-             @refresh-data-list="fetchDeptData"></edit-dept>
+  <edit-dept
+      v-model:id="state.currentId"
+      v-model:parent-id="state.currentParentId"
+      v-model:visible="state.editVisible"
+      @refresh-data-list="fetchDeptData">
+  </edit-dept>
 </template>
 
 <script lang="ts" setup>

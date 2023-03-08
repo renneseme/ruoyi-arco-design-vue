@@ -219,12 +219,14 @@ function handleConfirm() {
           Message.success("修改成功");
           emits('update:visible', false)
           emits('refreshDataList')
+          reset();
         });
       } else {
         addUser(state.form).then(() => {
           Message.success("新增成功");
           emits('update:visible', false)
           emits('refreshDataList')
+          reset();
         })
       }
     }

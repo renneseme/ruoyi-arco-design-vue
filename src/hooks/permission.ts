@@ -9,16 +9,18 @@ export default function usePermission() {
                 !route.meta?.requiresAuth ||
                 !route.meta?.roles ||
                 route.meta?.roles?.includes('*') ||
-                route.meta?.roles?.includes(userStore.role)
+                route.meta?.roles?.find(item => userStore.roles.includes(item))
             );
         },
-        findFirstPermissionRoute(_routers: any, role = 'admin') {
+        findFirstPermissionRoute(_routers: any, roles = ['admin']) {
             const cloneRouters = [..._routers];
             while (cloneRouters.length) {
                 const firstElement = cloneRouters.shift();
                 if (
                     firstElement?.meta?.roles?.find((el: string[]) => {
-                        return el.includes('*') || el.includes(role);
+                        return el.includes('*') || roles.filter((item) => {
+                            return el.includes(item)
+                        }).length > 0;
                     })
                 )
                     return {name: firstElement.name};

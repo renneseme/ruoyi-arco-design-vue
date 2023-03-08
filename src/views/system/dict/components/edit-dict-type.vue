@@ -19,7 +19,7 @@
                   v-for="dict in state.statusOptions"
                   :key="dict.dictValue"
                   :value="dict.dictValue"
-                  :label="dict.dictValue"
+                  :label="dict.dictLabel"
               >{{ dict.dictLabel }}
               </a-radio>
             </a-radio-group>
@@ -135,15 +135,20 @@ const getDictTypeForm = async (id: number) => {
 };
 
 watch(
-    () => props.id,
+    () => props.visible,
     (value) => {
       if (value) {
-        state.title = '修改字典类型';
-        getDictTypeForm(value);
+        if (props.id) {
+          state.title = '修改字典类型';
+          getDictTypeForm(props.id);
+        } else {
+          reset();
+        }
       } else {
         reset();
       }
-    }
+    },
+    {immediate: true}
 );
 
 </script>

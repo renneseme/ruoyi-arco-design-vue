@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.user']"/>
+    <Breadcrumb :items="['系统管理', '用户管理']"/>
     <a-row>
       <!-- 部门树 -->
       <a-col :span="4">
@@ -93,13 +93,13 @@
             <!-- 前置工具栏部分 -->
             <a-col :span="12">
               <a-space>
-                <a-button type="primary" @click="handleAdd">
+                <a-button v-permission="['system:user:add']" type="primary" @click="handleAdd">
                   <template #icon>
                     <icon-plus/>
                   </template>
                   新建
                 </a-button>
-                <a-upload action="/">
+                <a-upload v-permission="['system:user:import']" action="/">
                   <template #upload-button>
                     <a-button> 导入</a-button>
                   </template>
@@ -111,76 +111,12 @@
                 :span="12"
                 style="display: flex; align-items: center; justify-content: end"
             >
-              <a-button @click="handleExport">
-                  <template #icon>
-                      <icon-download/>
-                  </template>
-                  下载
-              </a-button>
-              <a-tooltip :content="$t('searchTable.actions.refresh')">
-                <div class="action-icon" @click="search"
-                >
-                  <icon-refresh size="18"
-                  />
-                </div>
-              </a-tooltip>
-              <a-dropdown @select="handleSelectDensity">
-                <a-tooltip :content="$t('searchTable.actions.density')">
-                  <div class="action-icon">
-                    <icon-line-height size="18"/>
-                  </div>
-                </a-tooltip>
-                <template #content>
-                  <a-doption
-                      v-for="item in densityList"
-                      :key="item.value"
-                      :value="item.value"
-                      :class="{ active: item.value === size }"
-                  >
-                    <span>{{ item.name }}</span>
-                  </a-doption>
+              <a-button v-permission="['system:user:export']" @click="handleExport">
+                <template #icon>
+                  <icon-download/>
                 </template>
-              </a-dropdown>
-              <a-tooltip :content="$t('searchTable.actions.columnSetting')">
-                <a-popover
-                    trigger="click"
-                    position="bl"
-                    @popup-visible-change="popupVisibleChange"
-                >
-                  <div class="action-icon">
-                    <icon-settings size="18"/>
-                  </div>
-                  <template #content>
-                    <div id="tableSetting">
-                      <div
-                          v-for="(item, index) in showColumns"
-                          :key="item.dataIndex"
-                          class="setting"
-                      >
-                        <div style="margin-right: 4px; cursor: move">
-                          <icon-drag-arrow/>
-                        </div>
-                        <div>
-                          <a-checkbox
-                              v-model="item.checked"
-                              @change="
-                              handleChange(
-                                $event,
-                                item as TableColumnData,
-                                index
-                              )
-                            "
-                          >
-                          </a-checkbox>
-                        </div>
-                        <div class="title">
-                          {{ item.title === '#' ? '序列号' : item.title }}
-                        </div>
-                      </div>
-                    </div>
-                  </template>
-                </a-popover>
-              </a-tooltip>
+                下载
+              </a-button>
             </a-col>
           </a-row>
           <!-- 表格数据-->
@@ -188,10 +124,10 @@
               row-key="id"
               :loading="loading"
               :pagination="pagination"
-              :columns="cloneColumns"
+              :columns="columns"
               :data="renderData"
               :bordered="false"
-              :size="size"
+              :size="'medium'"
               @page-change="onPageChange"
           >
             <template #status="{ record }">
@@ -203,29 +139,30 @@
             <template #optional="{ record }">
               <a-space v-if="record.userId !== 1">
                 <a-button-group>
-                  <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.userId)">
+                  <a-button
+                      v-permission="['system:user:edit']" type="text" size="mini" @click="handleUpdate(record.userId)">
                     <template #icon>
-                        <icon-edit/>
+                      <icon-edit/>
                     </template>
-                      修改
+                    修改
                   </a-button>
-                    <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
-                        <template #icon>
-                            <icon-delete/>
-                        </template>
-                        删除
-                    </a-button>
+                  <a-button v-permission="['system:user:remove']" type="text" size="mini" @click="handleDelete(record)">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                     <a-dropdown trigger="hover">
-                        <a-button v-permission="['admin']" type="text" size="mini">
-                            <template #icon>
-                                <icon-double-right/>
-                            </template>
-                            更多
-                        </a-button>
+                      <a-button v-permission="['system:user:resetPwd', 'system:user:edit']" type="text" size="mini">
+                        <template #icon>
+                          <icon-double-right/>
+                        </template>
+                        更多
+                      </a-button>
                         <template #content>
                           <a-doption>
                             <a-button
-                                v-permission="['admin']"
+                                v-permission="['system:user:resetPwd']"
                                 type="text" size="mini"
                                 @click="handleResetPwd(record)">
                               <template #icon>
@@ -236,7 +173,7 @@
                           </a-doption>
                           <a-doption>
                             <a-button
-                                v-permission="['admin']"
+                                v-permission="['system:user:edit']"
                                 type="text" size="mini"
                                 @click="handleAuthRole(record)">
                               <template #icon>
@@ -247,7 +184,6 @@
                           </a-doption>
                         </template>
                     </a-dropdown>
-
                 </a-button-group>
               </a-space>
             </template>
@@ -269,21 +205,15 @@ import {
 import {getDicts} from '@/api/system/dict-data';
 import useLoading from '@/hooks/loading';
 import {Message, Modal} from "@arco-design/web-vue";
-import {computed, nextTick, reactive, ref, watch} from 'vue';
-import Sortable from 'sortablejs';
-import cloneDeep from 'lodash/cloneDeep';
+import {computed, reactive, ref} from 'vue';
 import {TableColumnData} from '@arco-design/web-vue/es/table/interface';
 import {Pagination} from '@/types/global';
-import addDateRange from '@/utils/ruoyi';
-import {download} from '@/utils/request';
+import addDateRange from '@/utils/common';
+import {download} from '@/api/download';
 import {useRouter} from 'vue-router';
 import DeptTree from './components/dept-tree.vue';
 import EditUser from './components/edit-user.vue';
 import ResetPassword from './components/reset-password.vue';
-
-type SizeProps = 'mini' | 'small' | 'medium' | 'large';
-type Column = TableColumnData & { checked?: true };
-const router = useRouter();
 
 const basePagination: Pagination = {
   current: 1,
@@ -293,10 +223,10 @@ const pagination = reactive({
   ...basePagination,
 });
 
-const cloneColumns = ref<Column[]>([]);
-const showColumns = ref<Column[]>([]);
-const {loading, setLoading} = useLoading(true);
 const renderData = ref<UserRecord[]>([]);
+const currentId = ref<number>();
+const editVisible = ref<boolean>(false);
+const pwdResetVisible = ref<boolean>(false);
 
 // 初始化查询参数
 const generateQueryParams = () => {
@@ -382,6 +312,7 @@ const initData = async () => {
 
 initData();
 
+const {loading, setLoading} = useLoading(true);
 const fetchUserData = async (params: UserQueryParams = generateQueryParams()) => {
   setLoading(true);
   try {
@@ -395,7 +326,6 @@ const fetchUserData = async (params: UserQueryParams = generateQueryParams()) =>
     setLoading(false);
   }
 };
-
 fetchUserData();
 
 const search = () => {
@@ -410,9 +340,6 @@ const onPageChange = (current: number) => {
   fetchUserData(queryParams.value);
 };
 
-const currentId = ref<number>();
-const editVisible = ref<boolean>(false);
-const pwdResetVisible = ref<boolean>(false);
 // 新增
 const handleAdd = () => {
   currentId.value = undefined
@@ -463,6 +390,7 @@ const handleResetPwd = (row: any) => {
   pwdResetVisible.value = true;
 }
 
+const router = useRouter();
 // 重置密码
 const handleAuthRole = (record: any) => {
   const {userId} = record;
@@ -473,91 +401,6 @@ const handleExport = () => {
   download('system/user/export', queryParams.value, `user_${new Date().getTime()}.xlsx`)
 }
 
-// 工具栏后置部分显示大小
-const size = ref<SizeProps>('medium');
-const handleSelectDensity = (
-    val: string | number | Record<string, any> | undefined,
-    e: Event
-) => {
-    size.value = val as SizeProps;
-};
-const densityList = computed(() => [
-  {
-    name: '迷你',
-    value: 'mini',
-  },
-  {
-    name: '偏小',
-    value: 'small',
-  },
-  {
-    name: '中等',
-    value: 'medium',
-  },
-  {
-    name: '偏大',
-    value: 'large',
-  },
-]);
-
-const handleChange = (
-    checked: boolean | (string | boolean | number)[],
-    column: Column,
-    index: number
-) => {
-  if (!checked) {
-    cloneColumns.value = showColumns.value.filter(
-        (item) => item.dataIndex !== column.dataIndex
-    );
-  } else {
-    cloneColumns.value.splice(index, 0, column);
-  }
-};
-
-const exchangeArray = <T extends Array<any>>(
-    array: T,
-    beforeIdx: number,
-    newIdx: number,
-    isDeep = false
-): T => {
-  const newArray = isDeep ? cloneDeep(array) : array;
-  if (beforeIdx > -1 && newIdx > -1) {
-    // 先替换后面的，然后拿到替换的结果替换前面的
-    newArray.splice(
-        beforeIdx,
-        1,
-        newArray.splice(newIdx, 1, newArray[beforeIdx]).pop()
-    );
-  }
-  return newArray;
-};
-
-const popupVisibleChange = (val: boolean) => {
-  if (val) {
-    nextTick(() => {
-      const el = document.getElementById('tableSetting') as HTMLElement;
-      const sortable = new Sortable(el, {
-        onEnd(e: any) {
-          const {oldIndex, newIndex} = e;
-          exchangeArray(cloneColumns.value, oldIndex, newIndex);
-          exchangeArray(showColumns.value, oldIndex, newIndex);
-        },
-      });
-    });
-  }
-};
-
-watch(
-    () => columns.value,
-    (val) => {
-      cloneColumns.value = cloneDeep(val);
-      cloneColumns.value.forEach((item, index) => {
-        item.checked = true;
-      });
-      showColumns.value = cloneDeep(cloneColumns.value);
-    },
-    {deep: true, immediate: true}
-);
 </script>
 
 <script lang="ts">

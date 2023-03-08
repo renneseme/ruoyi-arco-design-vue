@@ -1,4 +1,4 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 export interface TreeMenuSelect {
     id: number;
@@ -32,7 +32,7 @@ export interface MenuRecord {
 
 // 查询菜单列表
 export function listMenu(query: any) {
-    return request({
+    return axios({
         url: '/system/menu/list',
         method: 'get',
         params: query
@@ -41,7 +41,7 @@ export function listMenu(query: any) {
 
 // 查询菜单详细
 export function getMenu(menuId: number | string) {
-    return request({
+    return axios({
         url: `/system/menu/${menuId}`,
         method: 'get'
     })
@@ -49,7 +49,7 @@ export function getMenu(menuId: number | string) {
 
 // 查询菜单下拉树结构
 export function treeSelect() {
-    return request({
+    return axios({
         url: '/system/menu/treeselect',
         method: 'get'
     })
@@ -57,7 +57,7 @@ export function treeSelect() {
 
 // 根据角色ID查询菜单下拉树结构
 export function roleMenuTreeSelect(roleId: number) {
-    return request({
+    return axios({
         url: `/system/menu/roleMenuTreeselect/${roleId}`,
         method: 'get'
     })
@@ -65,7 +65,7 @@ export function roleMenuTreeSelect(roleId: number) {
 
 // 新增菜单
 export function addMenu(data: MenuRecord) {
-    return request({
+    return axios({
         url: '/system/menu',
         method: 'post',
         data
@@ -74,7 +74,7 @@ export function addMenu(data: MenuRecord) {
 
 // 修改菜单
 export function updateMenu(data: MenuRecord) {
-    return request({
+    return axios({
         url: '/system/menu',
         method: 'put',
         data
@@ -83,7 +83,7 @@ export function updateMenu(data: MenuRecord) {
 
 // 删除菜单
 export function delMenu(menuId: number | undefined) {
-    return request({
+    return axios({
         url: `/system/menu/${menuId}`,
         method: 'delete'
     })

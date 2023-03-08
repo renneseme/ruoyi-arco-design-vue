@@ -1,8 +1,8 @@
-import request from '@/utils/request'
+import axios from 'axios';
 
 // 查询字典类型列表
 export function listType(query: any) {
-    return request({
+    return axios({
         url: '/system/dict/type/list',
         method: 'get',
         params: query
@@ -11,7 +11,7 @@ export function listType(query: any) {
 
 // 查询字典类型详细
 export function getType(dictId: number) {
-    return request({
+    return axios({
         url: `/system/dict/type/${dictId}`,
         method: 'get'
     })
@@ -19,7 +19,7 @@ export function getType(dictId: number) {
 
 // 新增字典类型
 export function addType(data: any) {
-    return request({
+    return axios({
         url: '/system/dict/type',
         method: 'post',
         data
@@ -28,7 +28,7 @@ export function addType(data: any) {
 
 // 修改字典类型
 export function updateType(data: any) {
-    return request({
+    return axios({
         url: '/system/dict/type',
         method: 'put',
         data
@@ -37,7 +37,7 @@ export function updateType(data: any) {
 
 // 删除字典类型
 export function delType(dictId: number) {
-    return request({
+    return axios({
         url: `/system/dict/type/${dictId}`,
         method: 'delete'
     })
@@ -45,7 +45,7 @@ export function delType(dictId: number) {
 
 // 清理参数缓存
 export function clearCache() {
-    return request({
+    return axios({
         url: '/system/dict/type/clearCache',
         method: 'delete'
     })
@@ -53,7 +53,7 @@ export function clearCache() {
 
 // 导出字典类型
 export function exportType(query: any) {
-    return request({
+    return axios({
         url: '/system/dict/type/export',
         method: 'get',
         params: query
@@ -62,7 +62,7 @@ export function exportType(query: any) {
 
 // 获取字典选择框列表
 export function optionSelect() {
-    return request({
+    return axios({
         url: '/system/dict/type/optionselect',
         method: 'get'
     })
