@@ -108,8 +108,8 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['system:config:edit']" type="text" size="mini"
-                        @click="handleUpdate(record.configId)">
+              <a-button
+                  v-permission="['system:config:edit']" type="text" size="mini" @click="handleUpdate(record.configId)">
                 <template #icon>
                   <icon-edit/>
                 </template>

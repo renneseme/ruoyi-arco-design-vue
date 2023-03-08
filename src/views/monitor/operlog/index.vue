@@ -93,8 +93,9 @@
           <a-col :span="12">
             <a-space>
               <a-space>
-                <a-button v-permission="['monitor:operlog:remove']" status="danger"
-                          :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
+                <a-button
+                    v-permission="['monitor:operlog:remove']" status="danger"
+                    :disabled="state.selectedKeys.length <= 0" @click="handleDelete">
                   <template #icon>
                     <icon-delete/>
                   </template>
