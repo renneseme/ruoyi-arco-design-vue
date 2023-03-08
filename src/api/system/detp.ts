@@ -1,4 +1,4 @@
-import request from "@/utils/request";
+import axios from 'axios';
 
 export interface DeptRecord {
     searchValue?: any;
@@ -23,7 +23,7 @@ export interface DeptRecord {
 
 // 查询部门列表
 export function listDept(query: any) {
-    return request({
+    return axios({
         url: '/system/dept/list',
         method: 'get',
         params: query
@@ -32,7 +32,7 @@ export function listDept(query: any) {
 
 // 查询部门列表（排除节点）
 export function listDeptExcludeChild(deptId: number) {
-    return request({
+    return axios({
         url: `/system/dept/list/exclude/${deptId}`,
         method: 'get'
     })
@@ -40,7 +40,7 @@ export function listDeptExcludeChild(deptId: number) {
 
 // 查询部门详细
 export function getDept(deptId: number) {
-    return request({
+    return axios({
         url: `/system/dept/${deptId}`,
         method: 'get'
     })
@@ -48,7 +48,7 @@ export function getDept(deptId: number) {
 
 // 新增部门
 export function addDept(data: DeptRecord) {
-    return request({
+    return axios({
         url: '/system/dept',
         method: 'post',
         data
@@ -57,7 +57,7 @@ export function addDept(data: DeptRecord) {
 
 // 修改部门
 export function updateDept(data: DeptRecord) {
-    return request({
+    return axios({
         url: '/system/dept',
         method: 'put',
         data
@@ -66,7 +66,7 @@ export function updateDept(data: DeptRecord) {
 
 // 删除部门
 export function delDept(deptId: number) {
-    return request({
+    return axios({
         url: `/system/dept/${deptId}`,
         method: 'delete'
     })

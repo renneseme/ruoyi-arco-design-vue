@@ -1,8 +1,26 @@
-import request from '@/utils/request'
+import axios from 'axios';
+
+export interface DictDataRecord {
+    createBy: string;
+    createTime: string;
+    updateBy?: any;
+    updateTime?: any;
+    remark: string;
+    dictCode: number;
+    dictSort: number;
+    dictLabel: string;
+    dictValue: string;
+    dictType: string;
+    cssClass: string;
+    listClass: string;
+    isDefault: string;
+    status: string;
+    default: boolean;
+}
 
 // 查询字典数据列表
 export function listData(query: any) {
-    return request({
+    return axios({
         url: '/system/dict/data/list',
         method: 'get',
         params: query
@@ -11,7 +29,7 @@ export function listData(query: any) {
 
 // 查询字典数据详细
 export function getData(dictCode: string) {
-    return request({
+    return axios({
         url: `/system/dict/data/${dictCode}`,
         method: 'get'
     })
@@ -19,7 +37,7 @@ export function getData(dictCode: string) {
 
 // 根据字典类型查询字典数据信息
 export function getDicts(dictType: string) {
-    return request({
+    return axios({
         url: `/system/dict/data/type/${dictType}`,
         method: 'get'
     })
@@ -27,7 +45,7 @@ export function getDicts(dictType: string) {
 
 // 新增字典数据
 export function addData(data: any) {
-    return request({
+    return axios({
         url: '/system/dict/data',
         method: 'post',
         data
@@ -36,7 +54,7 @@ export function addData(data: any) {
 
 // 修改字典数据
 export function updateData(data: any) {
-    return request({
+    return axios({
         url: '/system/dict/data',
         method: 'put',
         data
@@ -45,7 +63,7 @@ export function updateData(data: any) {
 
 // 删除字典数据
 export function delData(dictCode: string) {
-    return request({
+    return axios({
         url: `/system/dict/data/${dictCode}`,
         method: 'delete'
     })
@@ -53,7 +71,7 @@ export function delData(dictCode: string) {
 
 // 导出字典数据
 export function exportData(query: any) {
-    return request({
+    return axios({
         url: '/system/dict/data/export',
         method: 'get',
         params: query

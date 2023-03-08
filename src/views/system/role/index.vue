@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.role']"></Breadcrumb>
+    <Breadcrumb :items="['系统管理', '角色管理']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"
@@ -78,13 +78,13 @@
           <!-- 前置工具栏部分 -->
           <a-col :span="12">
             <a-space>
-              <a-button type="primary" @click="handleAdd">
+              <a-button v-permission="['system:role:add']" type="primary" @click="handleAdd">
                 <template #icon>
                   <icon-plus/>
                 </template>
                 新建
               </a-button>
-              <a-upload action="/">
+              <a-upload v-permission="['system:role:export']" action="/">
                 <template #upload-button>
                   <a-button>导出</a-button>
                 </template>
@@ -114,20 +114,20 @@
         <template #optional="{ record }">
           <a-space v-if="record.roleId !== 1">
             <a-button-group>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record)">
+              <a-button v-permission="['system:role:edit']" type="text" size="mini" @click="handleUpdate(record)">
                 <template #icon>
                   <icon-edit/>
                 </template>
                 修改
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+              <a-button v-permission="['system:role:remove']" type="text" size="mini" @click="handleDelete(record)">
                 <template #icon>
                   <icon-delete/>
                 </template>
                 删除
               </a-button>
               <a-dropdown trigger="hover">
-                <a-button v-permission="['admin']" type="text" size="mini">
+                <a-button v-permission="['system:role:edit']" type="text" size="mini">
                   <template #icon>
                     <icon-double-right/>
                   </template>
@@ -136,7 +136,7 @@
                 <template #content>
                   <a-doption>
                     <a-button
-                        v-permission="['admin']"
+                        v-permission="['system:role:edit']"
                         type="text" size="mini"
                         @click="handleDataScope(record)">
                       <template #icon>
@@ -147,7 +147,7 @@
                   </a-doption>
                   <a-doption>
                     <a-button
-                        v-permission="['admin']"
+                        v-permission="['system:role:edit']"
                         type="text" size="mini"
                         @click="handleAuthUser(record)">
                       <template #icon>
@@ -178,7 +178,7 @@
 
 // 初始化查询参数
 import {reactive} from "vue";
-import addDateRange from "@/utils/ruoyi";
+import addDateRange from "@/utils/common";
 import {changeRoleStatus, delRole, listRole, RoleRecord} from "@/api/system/role";
 import useLoading from "@/hooks/loading";
 import {Message, Modal} from "@arco-design/web-vue";

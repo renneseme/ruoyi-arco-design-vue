@@ -9,7 +9,7 @@ export default function useMenuTree() {
   const appStore = useAppStore();
   const appRoute = computed(() => {
     if (appStore.menuFromServer) {
-      return appStore.appAsyncMenus;
+      return [...appStore.appAsyncMenus];
     }
     return appClientMenus;
   });

@@ -1,6 +1,5 @@
 <script lang="tsx">
 import {compile, computed, defineComponent, h, ref} from 'vue';
-import {useI18n} from 'vue-i18n';
 import type {RouteMeta} from 'vue-router';
 import {RouteRecordRaw, useRoute, useRouter} from 'vue-router';
 import {useAppStore} from '@/store';
@@ -11,7 +10,6 @@ import useMenuTree from './use-menu-tree';
 export default defineComponent({
   emit: ['collapse'],
   setup() {
-    const {t} = useI18n();
     const appStore = useAppStore();
     const router = useRouter();
     const route = useRoute();
@@ -98,7 +96,7 @@ export default defineComponent({
           _route.forEach((element) => {
             // This is demo, modify nodes as needed
             const icon = element?.meta?.icon
-                ? () => h(compile(`<${element?.meta?.icon}/>`))
+                ? () => h(compile(element?.meta?.icon?.includes('Icon') ? `<${element?.meta?.icon}/>` : '<icon-menu/>'))
                 : null;
             const node =
                 element?.children && element?.children.length !== 0 ? (
@@ -106,7 +104,7 @@ export default defineComponent({
                         key={element?.name}
                         v-slots={{
                           icon,
-                          title: () => h(compile(t(element?.meta?.locale || ''))),
+                          title: () => h(compile(element?.meta?.title as string || '')),
                         }}
                     >
                       {travel(element?.children)}
@@ -117,7 +115,7 @@ export default defineComponent({
                         v-slots={{icon}}
                         onClick={() => goto(element)}
                     >
-                      {t(element?.meta?.locale || '')}
+                      {element?.meta?.title || ''}
                     </a-menu-item>
                 );
             nodes.push(node as never);

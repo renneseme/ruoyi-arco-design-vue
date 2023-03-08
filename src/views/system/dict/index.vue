@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.dict']"/>
+    <Breadcrumb :items="['系统管理', '字典管理']"/>
     <a-row>
       <!-- 左侧字典类型布局-->
       <a-col :span="6">
@@ -89,7 +89,7 @@
               <!-- 前置工具栏部分 -->
               <a-col :span="12">
                 <a-space>
-                  <a-button type="primary" @click="handleAdd">
+                  <a-button v-permission="['system:dict:add']" type="primary" @click="handleAdd">
                     <template #icon>
                       <icon-plus/>
                     </template>
@@ -105,6 +105,7 @@
               ref="tableRef"
               row-key="postId"
               :loading="loading"
+              :pagination="pagination"
               :columns="state.columns"
               :data="state.dictDataList"
               :bordered="false"
@@ -119,13 +120,14 @@
             <template #optional="{ record }">
               <a-space>
                 <a-button-group>
-                  <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.dictCode)">
+                  <a-button v-permission="['system:dict:edit']" type="text" size="mini"
+                            @click="handleUpdate(record.dictCode)">
                     <template #icon>
                       <icon-edit/>
                     </template>
                     修改
                   </a-button>
-                  <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+                  <a-button v-permission="['system:dict:remove']" type="text" size="mini" @click="handleDelete(record)">
                     <template #icon>
                       <icon-delete/>
                     </template>

@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <!--面包屑-->
-    <Breadcrumb :items="['menu.system', 'menu.system.post']"></Breadcrumb>
+    <Breadcrumb :items="['系统管理', '岗位管理']"></Breadcrumb>
     <a-card
         class="general-card r-nav-card"
         :body-style="{ padding: '15px' }"
@@ -74,7 +74,7 @@
           <!-- 前置工具栏部分 -->
           <a-col :span="12">
             <a-space>
-              <a-button type="primary" @click="handleAdd">
+              <a-button v-permission="['system:post:add']" type="primary" @click="handleAdd">
                 <template #icon>
                   <icon-plus/>
                 </template>
@@ -90,6 +90,7 @@
           ref="tableRef"
           row-key="postId"
           :loading="loading"
+          :pagination="pagination"
           :columns="state.columns"
           :data="state.postList"
           :bordered="false"
@@ -104,13 +105,14 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleUpdate(record.postId)">
+              <a-button
+                  v-permission="['system:post:edit']" type="text" size="mini" @click="handleUpdate(record.postId)">
                 <template #icon>
                   <icon-edit/>
                 </template>
                 修改
               </a-button>
-              <a-button v-permission="['admin']" type="text" size="mini" @click="handleDelete(record)">
+              <a-button v-permission="['system:post:remove']" type="text" size="mini" @click="handleDelete(record)">
                 <template #icon>
                   <icon-delete/>
                 </template>
@@ -121,8 +123,11 @@
         </template>
       </a-table>
     </a-card>
-    <edit-post v-model:id="state.currentId" v-model:parent-id="state.currentParentId"
-               v-model:visible="state.editVisible" @refresh-data-list="fetchPostData"></edit-post>
+    <edit-post
+        v-model:id="state.currentId"
+        v-model:visible="state.editVisible"
+        @refresh-data-list="fetchPostData">
+    </edit-post>
   </div>
 </template>
 
@@ -152,8 +157,6 @@ const state = reactive({
     postName: undefined,
     status: undefined,
     params: undefined,
-    pageNum: 1,
-    pageSize: 10,
   },
   // 列表数据
   postList: [],
@@ -163,8 +166,6 @@ const state = reactive({
   currentId: 0,
   // 显示编辑页面
   editVisible: false,
-  // 是否全部展开
-  isExpandAll: false,
   // 列表显示列
   columns: [
     {
@@ -227,8 +228,6 @@ const resetQueryForm = () => {
     postName: undefined,
     status: undefined,
     params: undefined,
-    pageNum: 1,
-    pageSize: 10,
   };
   state.currentId = 0;
 };
@@ -237,10 +236,10 @@ const resetQueryForm = () => {
 const fetchPostData = async () => {
   setLoading(true);
   const {rows, total} = await listPost({
+    ...pagination,
     ...state.queryParams,
   })
   state.postList = rows;
-  pagination.current = state.queryParams.pageNum;
   pagination.total = total;
   setLoading(false);
 };
@@ -248,7 +247,7 @@ fetchPostData();
 
 // 分页
 const onPageChange = (current: number) => {
-  state.queryParams.pageNum = current;
+  pagination.current = current;
   fetchPostData();
 };
 

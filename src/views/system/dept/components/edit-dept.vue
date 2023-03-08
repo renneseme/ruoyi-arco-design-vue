@@ -59,7 +59,7 @@
 <script lang="ts" setup>
 import {computed, reactive, ref, watch} from "vue";
 import {Form, Message} from "@arco-design/web-vue";
-import {addDept, getDept, listDept, updateDept} from "@/api/system/detp";
+import {addDept, getDept, listDept, listDeptExcludeChild, updateDept} from "@/api/system/detp";
 import {getDicts} from "@/api/system/dict-data";
 
 const props = defineProps({
@@ -205,6 +205,8 @@ const handleConfirm = () => {
 
 const getDeptForm = async (id: number) => {
   const {data, code, msg} = await getDept(id);
+  const {data: deptList} = await listDeptExcludeChild(props.id as number);
+  state.deptOptions = listToTree(deptList);
   if (code && code === 200) {
     state.form = data;
   } else {
@@ -213,11 +215,15 @@ const getDeptForm = async (id: number) => {
 };
 
 watch(
-    () => props.id,
+    () => props.visible,
     (value) => {
       if (value) {
-        state.title = '修改部门';
-        getDeptForm(value);
+        if (props.id) {
+          state.title = '修改部门';
+          getDeptForm(props.id);
+        } else {
+          reset();
+        }
       } else {
         reset();
         state.form.parentId = props.parentId;

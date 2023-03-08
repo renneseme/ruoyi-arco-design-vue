@@ -3,8 +3,9 @@ export default {
     name: 'arcoWebsite',
     meta: {
         locale: 'menu.arcoWebsite',
+        title: 'Arco Design',
         icon: 'icon-link',
         requiresAuth: true,
-        order: 8,
+        order: 10,
     },
 };

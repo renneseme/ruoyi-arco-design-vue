@@ -1,7 +1,7 @@
 <template>
   <div class="login-form-wrapper">
-    <div class="login-form-title">{{ $t('login.form.title') }}</div>
-    <div class="login-form-sub-title">{{ $t('login.form.title') }}</div>
+    <div class="login-form-title">{{ '登录 RuoYi Arco Design Pro' }}</div>
+    <div class="login-form-sub-title">{{ '登录 RuoYi Arco Design Pro' }}</div>
     <div class="login-form-error-msg">{{ errorMessage }}</div>
     <a-form
         ref="loginForm"
@@ -12,13 +12,13 @@
     >
       <a-form-item
           field="username"
-          :rules="[{ required: true, message: $t('login.form.userName.errMsg') }]"
+          :rules="[{ required: true, message: '用户名不能为空' }]"
           :validate-trigger="['change', 'blur']"
           hide-label
       >
         <a-input
             v-model="userInfo.username"
-            :placeholder="$t('login.form.userName.placeholder')"
+            :placeholder="'用户名：admin'"
         >
           <template #prefix>
             <icon-user/>
@@ -27,13 +27,13 @@
       </a-form-item>
       <a-form-item
           field="password"
-          :rules="[{ required: true, message: $t('login.form.password.errMsg') }]"
+          :rules="[{ required: true, message: '密码不能为空' }]"
           :validate-trigger="['change', 'blur']"
           hide-label
       >
         <a-input-password
             v-model="userInfo.password"
-            :placeholder="$t('login.form.password.placeholder')"
+            :placeholder="'密码：admin'"
             allow-clear
         >
           <template #prefix>
@@ -44,13 +44,13 @@
       <a-form-item
           v-if="userInfo.captchaEnabled"
           field="code"
-          :rules="[{ required: true, message: $t('login.form.code.errMsg') }]"
+          :rules="[{ required: true, message: '验证码不能为空' }]"
           :validate-trigger="['change', 'blur']"
           hide-label
       >
         <a-input
             v-model="userInfo.code"
-            :placeholder="$t('login.form.code.placeholder')"
+            :placeholder="'请输入验证码'"
             allow-clear
             style="width: 73%"
         >
@@ -74,15 +74,15 @@
               :model-value="loginConfig.rememberPassword"
               @change="setRememberPassword;"
           >
-            {{ $t('login.form.rememberPassword') }}
+            {{ '记住密码' }}
           </a-checkbox>
-          <a-link>{{ $t('login.form.forgetPassword') }}</a-link>
+          <a-link>{{ '忘记密码' }}</a-link>
         </div>
         <a-button type="primary" html-type="submit" long :loading="loading">
-          {{ $t('login.form.login') }}
+          {{ '登录' }}
         </a-button>
         <a-button type="text" long class="login-form-register-btn">
-          {{ $t('login.form.register') }}
+          {{ '注册账号' }}
         </a-button>
       </a-space>
     </a-form>
@@ -94,15 +94,12 @@ import {ref, reactive} from 'vue';
 import {useRouter} from 'vue-router';
 import {Message} from '@arco-design/web-vue';
 import {ValidatedError} from '@arco-design/web-vue/es/form/interface';
-import {useI18n} from 'vue-i18n';
 import {useStorage} from '@vueuse/core';
 import {useUserStore} from '@/store';
 import useLoading from '@/hooks/loading';
-import type {LoginData} from '@/api/user';
-import {CodeImg, getCodeImg} from '@/api/user';
+import {LoginData, CodeImg, getCodeImg} from '@/api/login';
 
 const router = useRouter();
-const {t} = useI18n();
 const errorMessage = ref('');
 const {loading, setLoading} = useLoading();
 const userStore = useUserStore();
@@ -110,7 +107,7 @@ const userStore = useUserStore();
 const loginConfig = useStorage('login-config', {
   rememberPassword: true,
   username: 'admin', // 演示默认值
-  password: 'admin', // demo default value
+  password: 'admin123', // demo default value
 });
 const userInfo = reactive({
   username: loginConfig.value.username,
@@ -135,10 +132,7 @@ const fetchImgCode = async () => {
 
 fetchImgCode();
 
-const handleSubmit = async ({
-                              errors,
-                              values,
-                            }: {
+const handleSubmit = async ({errors, values,}: {
   errors: Record<string, ValidatedError> | undefined;
   values: Record<string, any>;
 }) => {
@@ -154,7 +148,7 @@ const handleSubmit = async ({
           ...othersQuery,
         },
       });
-      Message.success(t('login.form.login.success'));
+      Message.success('登录成功');
       const {rememberPassword} = loginConfig.value;
       const {username, password} = values;
       // 实际生产环境需要进行加密存储。
