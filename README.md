@@ -16,7 +16,7 @@
 
 * RuoYi-Vue文档：[https://doc.ruoyi.vip/ruoyi-vue/](https://doc.ruoyi.vip/ruoyi-vue/)
 
-* Ant Design Vue文档：[https://www.antdv.com/docs/vue/introduce-cn/](https://www.antdv.com/docs/vue/introduce-cn/)
+* Arco Design Vue文档：[https://arco.design/vue](https://arco.design/vue/)
 
 
 ## 软件架构
