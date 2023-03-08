@@ -147,7 +147,7 @@ import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
 import addDateRange from "@/utils/common";
 import {cleanLogininfor, delLogininfor, listLogininfor, unlockLogininfor} from "@/api/monitor/logininfor";
-import {download} from "@/api/request";
+import {download} from "@/api/download";
 import DictTag from "@/components/dict-tag/index.vue";
 import {TableData} from "@arco-design/web-vue/es/table/interface";
 

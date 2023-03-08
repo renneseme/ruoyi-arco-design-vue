@@ -209,7 +209,7 @@ import {computed, reactive, ref} from 'vue';
 import {TableColumnData} from '@arco-design/web-vue/es/table/interface';
 import {Pagination} from '@/types/global';
 import addDateRange from '@/utils/common';
-import {download} from '@/api/request';
+import {download} from '@/api/download';
 import {useRouter} from 'vue-router';
 import DeptTree from './components/dept-tree.vue';
 import EditUser from './components/edit-user.vue';

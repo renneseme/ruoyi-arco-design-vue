@@ -106,8 +106,8 @@
         <template #optional="{ record }">
           <a-space>
             <a-button-group>
-              <a-button v-permission="['system:notice:edit']" type="text" size="mini"
-                        @click="handleUpdate(record.noticeId)">
+              <a-button
+                  v-permission="['system:notice:edit']" type="text" size="mini" @click="handleUpdate(record.noticeId)">
                 <template #icon>
                   <icon-edit/>
                 </template>

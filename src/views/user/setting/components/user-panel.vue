@@ -117,7 +117,6 @@ const customRequest = (options: RequestOption) => {
 
     try {
       // https://github.com/axios/axios/issues/1630
-      // https://github.com/nuysoft/Mock/issues/127
 
       const res = await userUploadApi(formData, {
         controller,

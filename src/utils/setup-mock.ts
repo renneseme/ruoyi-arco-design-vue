@@ -9,10 +9,6 @@ interface CommonRecord {
     status: string,
 }
 
-export default ({mock, setup}: { mock?: boolean; setup: () => void }) => {
-    if (mock !== false && debug) setup();
-};
-
 export const successResponseWrap = (data: unknown | Array<unknown>) => {
     let record: CommonRecord;
     if (data instanceof Array) {
@@ -32,7 +28,9 @@ export const successResponseWrap = (data: unknown | Array<unknown>) => {
             status: 'ok'
         } as CommonRecord
     }
-    return record;
+    return new Promise((resolve, reject) => {
+        resolve(record);
+    });
 };
 
 export const failResponseWrap = (data: unknown, msg: string, code = 500) => {

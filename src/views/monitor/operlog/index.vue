@@ -170,7 +170,7 @@ import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
 import addDateRange from "@/utils/common";
 import {listOperlog, delOperlog, cleanOperlog} from "@/api/monitor/operlog";
-import {download} from "@/api/request";
+import {download} from "@/api/download";
 import DictTag from "@/components/dict-tag/index.vue";
 import ViewOperlog from "./components/view-operlog.vue";
 
