@@ -9,7 +9,7 @@ const tool: AppRouteRecordRaw = {
         locale: 'menu.tool',
         title: '系统工具',
         requiresAuth: true,
-        icon: 'icon-menu',
+        icon: 'IconTool',
         order: 3,
     },
     children: [
@@ -22,6 +22,7 @@ const tool: AppRouteRecordRaw = {
                 title: '表单构建',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconCommon',
             },
         },
         {
@@ -33,6 +34,7 @@ const tool: AppRouteRecordRaw = {
                 title: '代码生成',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconCode',
             },
         },
         {
@@ -44,6 +46,7 @@ const tool: AppRouteRecordRaw = {
                 title: '系统接口',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconInteraction',
             },
         },
     ],
