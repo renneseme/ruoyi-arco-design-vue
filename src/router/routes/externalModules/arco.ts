@@ -4,7 +4,7 @@ export default {
     meta: {
         locale: 'menu.arcoWebsite',
         title: 'Arco Design',
-        icon: 'icon-link',
+        icon: 'IconLink',
         requiresAuth: true,
         order: 10,
     },
