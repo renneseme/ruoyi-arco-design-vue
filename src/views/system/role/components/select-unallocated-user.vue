@@ -150,7 +150,7 @@ const state = reactive({
     type: 'checkbox',
     showCheckedAll: true,
     onlyCurrent: false,
-  },
+  } as unknown,
 });
 
 // 查询未分配用户数据

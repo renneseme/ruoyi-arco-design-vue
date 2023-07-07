@@ -36,7 +36,7 @@ const props = defineProps({
 
 const open = computed(() => {
   reset();
-  return props.visible;
+  return !!props.visible;
 })
 
 const emits = defineEmits(['update:visible']);

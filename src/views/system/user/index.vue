@@ -202,7 +202,7 @@ import {
   listUser,
   UserQueryParams, delUser, changeUserStatus
 } from "@/api/system/user";
-import {getDicts} from '@/api/system/dict-data';
+import {DictDataRecord, getDicts} from '@/api/system/dict-data';
 import useLoading from '@/hooks/loading';
 import {Message, Modal} from "@arco-design/web-vue";
 import {computed, reactive, ref} from 'vue';
@@ -304,7 +304,7 @@ const columns = computed<TableColumnData[]>(() => [
 ]);
 
 // 初始化字典
-const statusOptions = ref([]);
+const statusOptions = ref<DictDataRecord[]>([]);
 const initData = async () => {
   const {data: statusData} = await getDicts('sys_normal_disable');
   statusOptions.value = statusData;

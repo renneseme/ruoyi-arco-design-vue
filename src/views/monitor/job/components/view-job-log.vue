@@ -43,7 +43,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 
 const state = reactive({

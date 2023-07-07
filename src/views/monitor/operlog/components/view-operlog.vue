@@ -34,6 +34,7 @@
 <script lang="ts" setup>
 
 import {computed, reactive} from "vue";
+import {OperlogRecord} from "@/api/monitor/operlog";
 
 const props = defineProps({
   visible: {
@@ -46,7 +47,7 @@ const props = defineProps({
   },
 });
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 const form = computed(() => {
   let operlog: any = {
@@ -66,7 +67,7 @@ const form = computed(() => {
   if (props.operlog) {
     operlog = props.operlog;
   }
-  return operlog;
+  return operlog as OperlogRecord;
 });
 
 const state = reactive({

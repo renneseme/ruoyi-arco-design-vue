@@ -16,6 +16,7 @@ const AUTH_ROLE: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.system.auth-role',
                 requiresAuth: true,
+                title: '分配角色',
             }
         }
     ],

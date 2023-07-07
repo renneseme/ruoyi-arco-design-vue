@@ -141,15 +141,15 @@
 <script lang="ts" setup>
 // 定义页面加载中效果变量
 import useLoading from "@/hooks/loading";
-import {reactive} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {computed, reactive} from "vue";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
 import addDateRange from "@/utils/common";
 import {cleanLogininfor, delLogininfor, listLogininfor, unlockLogininfor} from "@/api/monitor/logininfor";
 import {download} from "@/api/download";
+import {TableColumnData, TableData} from "@arco-design/web-vue/es/table/interface";
 import DictTag from "@/components/dict-tag/index.vue";
-import {TableData} from "@arco-design/web-vue/es/table/interface";
 
 const {loading, setLoading} = useLoading(true);
 
@@ -173,7 +173,7 @@ const state = reactive({
     type: 'checkbox',
     showCheckedAll: true,
     onlyCurrent: false,
-  },
+  } as unknown,
   // 表格选中值
   selectedKeys: [],
   selectName: '',
@@ -182,11 +182,11 @@ const state = reactive({
   // 列表数据
   list: [],
   // 字典
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
   // 选中行ID
   currentId: 0,
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '访问编号',
       dataIndex: 'infoId',
@@ -255,7 +255,7 @@ const state = reactive({
       },
       width: 200,
     },
-  ],
+  ]),
 });
 
 // 初始化字典

@@ -70,7 +70,7 @@
 
 <script lang="ts" setup>
 import {computed, reactive, ref, watch} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {Form, Message} from "@arco-design/web-vue";
 import {addJob, getJob, updateJob} from "@/api/monitor/job";
 import CronInput from "@dangojs/vue3-cron";
@@ -87,7 +87,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 
 const state = reactive({
@@ -114,8 +114,8 @@ const state = reactive({
       {required: true, message: "cron执行表达式不能为空", trigger: "blur"}
     ]
   },
-  jobGroupOptions: [],
-  jobStatusOptions: [],
+  jobGroupOptions: [] as DictDataRecord[],
+  jobStatusOptions: [] as DictDataRecord[],
 });
 
 // 初始化字典

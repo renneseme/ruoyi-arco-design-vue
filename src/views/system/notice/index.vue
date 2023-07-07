@@ -135,11 +135,12 @@
 <script lang="ts" setup>
 // 定义页面加载中效果变量
 import useLoading from "@/hooks/loading";
-import {reactive} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {computed, reactive} from "vue";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {delNotice, listNotice, NoticeRecord} from "@/api/system/notice";
 import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import DictTag from "@/components/dict-tag/index.vue";
 import EditNotice from "./components/edit-notice.vue";
 
@@ -156,20 +157,21 @@ const pagination = reactive({
 const state = reactive({
   queryParams: {
     noticeTitle: undefined,
+    noticeType: undefined,
     createBy: undefined,
     status: undefined
   },
   // 列表数据
   noticeList: [],
   // 字典
-  noticeStatusOptions: [],
-  noticeTypeOptions: [],
+  noticeStatusOptions: [] as DictDataRecord[],
+  noticeTypeOptions: [] as DictDataRecord[],
   // 选中行ID
   currentId: 0,
   // 显示编辑页面
   editVisible: false,
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '序号',
       dataIndex: 'noticeId',
@@ -215,7 +217,7 @@ const state = reactive({
       fixed: 'right',
       width: 200,
     },
-  ],
+  ]),
 });
 
 // 初始化字典
@@ -231,6 +233,7 @@ initData();
 const resetQueryForm = () => {
   state.queryParams = {
     noticeTitle: undefined,
+    noticeType: undefined,
     createBy: undefined,
     status: undefined
   };

@@ -18,7 +18,7 @@
         <template #split>
           <a-divider direction="vertical"/>
         </template>
-        <a-typography-title :heading="8">字典类型</a-typography-title>
+        <a-typography-title :heading="6">字典类型</a-typography-title>
       </a-space>
     </template>
     <template #scroll-loading>
@@ -65,14 +65,14 @@
 
 import {reactive} from "vue";
 import useLoading from "@/hooks/loading";
-import {delType, listType} from "@/api/system/dict-type";
+import {delType, DictTypeRecord, listType} from "@/api/system/dict-type";
 import {Message, Modal} from "@arco-design/web-vue";
 import EditDictType from "./edit-dict-type.vue";
 
 const state = reactive({
   searchKey: '',
   // 字典表格数据
-  typeList: [],
+  typeList: [] as DictTypeRecord[],
   // 字典数量
   total: 0,
   // 查询参数
@@ -83,6 +83,7 @@ const state = reactive({
   },
   // 选中行ID
   currentId: 0,
+  currentParentId: 0,
   // 显示编辑页面
   editVisible: false,
   // 底部显示

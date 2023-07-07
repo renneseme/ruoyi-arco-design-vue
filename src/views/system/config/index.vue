@@ -137,11 +137,12 @@
 <script lang="ts" setup>
 // 定义页面加载中效果变量
 import useLoading from "@/hooks/loading";
-import {reactive} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {computed, reactive} from "vue";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {ConfigRecord, delConfig, listConfig} from "@/api/system/config";
 import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import addDateRange from "@/utils/common";
 import DictTag from "@/components/dict-tag/index.vue";
 import EditConfig from "./components/edit-config.vue";
@@ -167,13 +168,13 @@ const state = reactive({
   // 列表数据
   configList: [],
   // 字典
-  configTypeOptions: [],
+  configTypeOptions: [] as DictDataRecord[],
   // 选中行ID
   currentId: 0,
   // 显示编辑页面
   editVisible: false,
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '参数主键',
       dataIndex: 'configId',
@@ -227,7 +228,7 @@ const state = reactive({
       fixed: 'right',
       width: 200,
     },
-  ],
+  ]),
 });
 
 // 初始化字典

@@ -1,5 +1,17 @@
 import axios from 'axios';
 
+export interface DictTypeRecord {
+    createBy: string;
+    createTime: string;
+    updateBy?: any;
+    updateTime?: any;
+    remark?: any;
+    dictId: number;
+    dictName: string;
+    dictType: string;
+    status: string;
+}
+
 // 查询字典类型列表
 export function listType(query: any) {
     return axios({
