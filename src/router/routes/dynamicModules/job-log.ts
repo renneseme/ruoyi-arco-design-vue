@@ -16,6 +16,7 @@ const JOB_LOG: AppRouteRecordRaw = {
             meta: {
                 locale: 'menu.monitor.job-log',
                 requiresAuth: true,
+                title: '调度日志'
             }
         }
     ],

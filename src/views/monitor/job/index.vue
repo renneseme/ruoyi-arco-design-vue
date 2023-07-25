@@ -197,7 +197,7 @@
 import useLoading from "@/hooks/loading";
 import {Pagination} from "@/types/global";
 import {reactive} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {changeJobStatus, delJob, JobRecord, listJob, runJob} from "@/api/monitor/job";
 import {Message, Modal} from "@arco-design/web-vue";
 import {useRouter} from "vue-router";
@@ -279,8 +279,8 @@ const state = reactive({
   editVisible: false,
   viewVisible: false,
   // 字典
-  jobGroupOptions: [],
-  jobStatusOptions: [],
+  jobGroupOptions: [] as DictDataRecord[],
+  jobStatusOptions: [] as DictDataRecord[],
 });
 
 // 初始化字典

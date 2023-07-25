@@ -65,7 +65,7 @@
 
 <script lang="ts" setup>
 import {computed, reactive, ref, watch} from "vue";
-import {addData, getData, getDicts, updateData} from "@/api/system/dict-data";
+import {addData, DictDataRecord, getData, getDicts, updateData} from "@/api/system/dict-data";
 import {Form, Message} from "@arco-design/web-vue";
 
 const props = defineProps({
@@ -83,7 +83,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 
 const state = reactive({
@@ -138,7 +138,7 @@ const state = reactive({
       label: "危险"
     }
   ],
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
 });
 
 // 初始化字典

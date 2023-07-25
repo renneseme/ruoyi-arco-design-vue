@@ -97,11 +97,12 @@
 <script lang="ts" setup>
 // 定义页面加载中效果变量
 import useLoading from "@/hooks/loading";
-import {reactive} from "vue";
+import {computed, reactive} from "vue";
 import {Pagination} from "@/types/global";
 import {forceLogout, listOnline, OnlineRecord} from "@/api/monitor/online";
 import {Message, Modal} from "@arco-design/web-vue";
 import {delJob} from "@/api/monitor/job";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 
 const {loading, setLoading} = useLoading(true);
 
@@ -115,7 +116,7 @@ const pagination = reactive({
 
 const state = reactive({
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '会话编号',
       dataIndex: 'tokenId',
@@ -174,7 +175,7 @@ const state = reactive({
       fixed: 'right',
       width: 200,
     },
-  ],
+  ]),
   queryParams: {
     orderByColumn: '',
     isAsc: '',

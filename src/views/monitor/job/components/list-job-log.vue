@@ -160,8 +160,8 @@
 <script lang="ts" setup>
 // 定义页面加载中效果变量
 import useLoading from "@/hooks/loading";
-import {reactive} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {computed, reactive} from "vue";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
 import addDateRange from "@/utils/common";
@@ -171,6 +171,7 @@ import {useRouter} from "vue-router";
 import {getJob} from "@/api/monitor/job";
 import {useTabBarStore} from "@/store";
 import {TagProps} from "@/store/modules/tab-bar/types";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import DictTag from "@/components/dict-tag/index.vue";
 import ViewJobLog from "./view-job-log.vue";
 
@@ -184,7 +185,7 @@ const pagination = reactive({
 
 const state = reactive({
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '日志编号',
       dataIndex: 'jobLogId',
@@ -243,7 +244,7 @@ const state = reactive({
       fixed: 'right',
       width: 100,
     },
-  ],
+  ]),
   queryParams: {
     orderByColumn: '',
     isAsc: '',
@@ -255,7 +256,7 @@ const state = reactive({
     type: 'checkbox',
     showCheckedAll: true,
     onlyCurrent: false,
-  },
+  } as unknown,
   // 表格选中值
   selectedKeys: [],
   // 时间选择
@@ -263,8 +264,8 @@ const state = reactive({
   // 列表数据
   operlogList: [],
   // 字典
-  jobGroupOptions: [],
-  jobStatusOptions: [],
+  jobGroupOptions: [] as DictDataRecord[],
+  jobStatusOptions: [] as DictDataRecord[],
   // 选中行ID
   currentId: 0,
   currentRow: undefined,

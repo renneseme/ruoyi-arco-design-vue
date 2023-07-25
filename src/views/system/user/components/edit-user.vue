@@ -131,7 +131,7 @@
 import {computed, reactive, ref, watch,} from 'vue';
 import {addUser, getDeptTreeSelect, getUser, updateUser} from '@/api/system/user';
 import {Form, Message} from '@arco-design/web-vue';
-import {getDicts} from '@/api/system/dict-data';
+import {DictDataRecord, getDicts} from '@/api/system/dict-data';
 
 const props = defineProps({
   visible: {
@@ -145,7 +145,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 })
 
 const state = reactive({
@@ -154,12 +154,23 @@ const state = reactive({
   postOptions: [],
   roleOptions: [],
   sexOptions: [],
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
   form: {
     postIds: [],
     roleIds: [],
     userId: undefined,
+    nickName: undefined,
+    deptId: undefined,
+    phonenumber: undefined,
+    email: undefined,
+    userName: undefined,
+    password: undefined,
+    sex: undefined,
+    status: undefined,
+    dictLabel: undefined,
+    remark: undefined,
   },
+  rules: {}
 })
 
 const reset = () => {
@@ -168,6 +179,16 @@ const reset = () => {
     postIds: [],
     roleIds: [],
     userId: undefined,
+    nickName: undefined,
+    deptId: undefined,
+    phonenumber: undefined,
+    email: undefined,
+    userName: undefined,
+    password: undefined,
+    sex: undefined,
+    status: undefined,
+    dictLabel: undefined,
+    remark: undefined,
   };
 };
 

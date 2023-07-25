@@ -9,7 +9,7 @@ const monitor: AppRouteRecordRaw = {
         locale: 'menu.monitor',
         title: '系统监控',
         requiresAuth: true,
-        icon: 'icon-menu',
+        icon: 'IconComputer',
         order: 2,
     },
     children: [
@@ -22,6 +22,7 @@ const monitor: AppRouteRecordRaw = {
                 title: '在线用户',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconWifi',
             },
         },
         {
@@ -33,6 +34,7 @@ const monitor: AppRouteRecordRaw = {
                 title: '定时任务',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconRightCircle',
             },
         },
         {
@@ -44,6 +46,7 @@ const monitor: AppRouteRecordRaw = {
                 title: '数据监控',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconComputer',
             },
         },
         {
@@ -55,6 +58,7 @@ const monitor: AppRouteRecordRaw = {
                 title: '服务监控',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconDesktop',
             },
         },
         {
@@ -66,6 +70,7 @@ const monitor: AppRouteRecordRaw = {
                 title: '缓存监控',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconDice',
             },
         },
         {
@@ -77,6 +82,7 @@ const monitor: AppRouteRecordRaw = {
                 title: '缓存列表',
                 requiresAuth: true,
                 roles: ['*'],
+                icon: 'IconList',
             },
         },
     ],

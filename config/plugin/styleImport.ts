@@ -48,7 +48,7 @@ export default function configStyleImportPlugin() {
           ];
           // List of components that need to map imported styles
           // 需要映射引入样式的组件列表
-          const replaceList = {
+          const replaceList: Record<string, string> = {
             'typography-text': 'typography',
             'typography-title': 'typography',
             'typography-paragraph': 'typography',

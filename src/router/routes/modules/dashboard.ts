@@ -9,7 +9,7 @@ const DASHBOARD: AppRouteRecordRaw = {
       locale: 'menu.dashboard',
       title: '仪表盘',
       requiresAuth: true,
-      icon: 'icon-dashboard',
+      icon: 'IconLayers',
       order: 0,
   },
   children: [
@@ -22,6 +22,7 @@ const DASHBOARD: AppRouteRecordRaw = {
               title: '工作台',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconDesktop',
           },
       },
   ],

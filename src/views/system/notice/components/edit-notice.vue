@@ -45,7 +45,7 @@
 
 <script lang="ts" setup>
 import {computed, reactive, ref, watch} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {Form, Message} from "@arco-design/web-vue";
 import {addNotice, getNotice, updateNotice} from "@/api/system/notice";
 import Editor from '@/components/editor/index.vue';
@@ -62,7 +62,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 
 const state = reactive({
@@ -83,8 +83,8 @@ const state = reactive({
       {required: true, message: "公告类型不能为空", trigger: "change"}
     ]
   },
-  noticeStatusOptions: [],
-  noticeTypeOptions: [],
+  noticeStatusOptions: [] as DictDataRecord[],
+  noticeTypeOptions: [] as DictDataRecord[],
 });
 
 // 初始化字典

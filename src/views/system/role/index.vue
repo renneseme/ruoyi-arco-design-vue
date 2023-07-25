@@ -177,13 +177,14 @@
 <script lang="ts" setup>
 
 // 初始化查询参数
-import {reactive} from "vue";
+import {computed, reactive} from "vue";
 import addDateRange from "@/utils/common";
 import {changeRoleStatus, delRole, listRole, RoleRecord} from "@/api/system/role";
 import useLoading from "@/hooks/loading";
 import {Message, Modal} from "@arco-design/web-vue";
-import {getDicts} from "@/api/system/dict-data";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {useRouter} from 'vue-router';
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import EditRole from "./components/edit-role.vue"
 import EditDataScope from "./components/edit-data-scope.vue"
 
@@ -204,14 +205,14 @@ const state = reactive({
   },
   dateRange: [],
   // 字典
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
   // 角色表格数据
   roleList: [],
   currentId: 0,
   editVisible: false,
   editDataScopeVisible: false,
   editAuthUserVisible: false,
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '角色编号',
       dataIndex: 'roleId',
@@ -252,7 +253,7 @@ const state = reactive({
       fixed: 'right',
       width: 200,
     },
-  ]
+  ])
 })
 
 const initData = async () => {

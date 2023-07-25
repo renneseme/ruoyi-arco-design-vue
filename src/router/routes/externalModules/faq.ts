@@ -4,7 +4,7 @@ export default {
     meta: {
         locale: 'menu.faq',
         title: '常见问题',
-        icon: 'icon-question-circle',
+        icon: 'IconQuestionCircle',
         requiresAuth: true,
         order: 11,
     },

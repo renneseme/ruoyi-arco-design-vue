@@ -8,7 +8,7 @@ const USER: AppRouteRecordRaw = {
   meta: {
       locale: 'menu.user',
       title: '个人中心',
-      icon: 'icon-user',
+      icon: 'IconStar',
       requiresAuth: true,
       order: 4,
   },
@@ -22,6 +22,7 @@ const USER: AppRouteRecordRaw = {
           title: '用户信息',
           requiresAuth: true,
           roles: ['*'],
+          icon: 'IconUser',
       },
     },
     {
@@ -33,6 +34,7 @@ const USER: AppRouteRecordRaw = {
           title: '用户设置',
           requiresAuth: true,
           roles: ['*'],
+          icon: 'IconTool',
       },
     },
   ],
