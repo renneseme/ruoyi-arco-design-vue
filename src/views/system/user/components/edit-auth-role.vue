@@ -76,7 +76,7 @@ const state = reactive({
     type: 'checkbox',
     showCheckedAll: true,
     onlyCurrent: false,
-  },
+  } as unknown,
   pagination: {
     current: 1,
     pageSize: 10,

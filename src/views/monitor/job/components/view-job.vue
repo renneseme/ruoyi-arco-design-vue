@@ -58,7 +58,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 
 const state = reactive({
@@ -69,6 +69,8 @@ const state = reactive({
     jobGroup: undefined,
     invokeTarget: undefined,
     cronExpression: undefined,
+    createTime: undefined,
+    nextValidTime: undefined,
     misfirePolicy: '1',
     concurrent: '1',
     status: "0"
@@ -99,6 +101,8 @@ const reset = () => {
     jobGroup: undefined,
     invokeTarget: undefined,
     cronExpression: undefined,
+    createTime: undefined,
+    nextValidTime: undefined,
     misfirePolicy: '1',
     concurrent: '1',
     status: "0"

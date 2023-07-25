@@ -121,13 +121,14 @@
 
 <script lang="ts">
 import useLoading from '@/hooks/loading';
-import {reactive} from 'vue';
+import {computed, reactive} from 'vue';
 import {allocatedUserList, authUserCancel, authUserCancelAll} from "@/api/system/role";
 import {useRouter} from "vue-router";
 import {TagProps} from "@/store/modules/tab-bar/types";
 import {useTabBarStore} from "@/store";
 import {Message, Modal} from "@arco-design/web-vue";
 import {UserRecord} from "@/api/system/user";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import SelectUnallocatedUser from "./select-unallocated-user.vue";
 
 export default {
@@ -146,7 +147,7 @@ export default {
         phonenumber: undefined,
         roleId: undefined,
       },
-      columns: [
+      columns: computed<TableColumnData[]>(() => [
         {
           title: '用户名称',
           dataIndex: 'userName',
@@ -187,14 +188,14 @@ export default {
           fixed: 'right',
           width: 200,
         },
-      ],
+      ]),
       renderData: [],
       selectedKeys: [],
       rowSelection: {
         type: 'checkbox',
         showCheckedAll: true,
         onlyCurrent: false,
-      },
+      } as unknown,
       // 选择用户弹窗
       visible: false,
     });

@@ -136,11 +136,12 @@
 
 <script lang="ts" setup>
 
-import {reactive, ref} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {computed, reactive, ref} from "vue";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import useLoading from "@/hooks/loading";
 import {delDept, DeptRecord, listDept} from "@/api/system/detp";
 import {Message, Modal} from "@arco-design/web-vue";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import EditDept from "./components/edit-dept.vue";
 
 // 定义页面加载中效果变量
@@ -155,7 +156,7 @@ const state = reactive({
   // 菜单列表数据
   deptList: [],
   // 字典
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
   // 选中行ID
   currentId: 0,
   currentParentId: 0,
@@ -164,7 +165,7 @@ const state = reactive({
   // 是否全部展开
   isExpandAll: false,
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '部门名称',
       dataIndex: 'deptName',
@@ -196,7 +197,7 @@ const state = reactive({
       fixed: 'right',
       width: 200,
     },
-  ],
+  ]),
 });
 
 // 初始化字典

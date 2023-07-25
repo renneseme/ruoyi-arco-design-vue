@@ -60,7 +60,7 @@
 import {computed, reactive, ref, watch} from "vue";
 import {Form, Message} from "@arco-design/web-vue";
 import {addDept, getDept, listDept, listDeptExcludeChild, updateDept} from "@/api/system/detp";
-import {getDicts} from "@/api/system/dict-data";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 
 const props = defineProps({
   visible: {
@@ -78,7 +78,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 })
 
 const state = reactive({
@@ -118,9 +118,9 @@ const state = reactive({
         trigger: "blur"
       }
     ]
-  },
+  } as unknown,
   deptOptions: [] as Array<any>,
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
 });
 
 // 初始化字典

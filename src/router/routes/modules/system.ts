@@ -9,7 +9,7 @@ const SYSTEM: AppRouteRecordRaw = {
       locale: 'menu.system',
       title: '系统管理',
       requiresAuth: true,
-      icon: 'icon-menu',
+      icon: 'IconSettings',
       order: 1,
   },
   children: [
@@ -22,6 +22,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '用户管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconUser',
           },
       },
       {
@@ -33,6 +34,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '角色管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconUserGroup',
           },
       },
       {
@@ -44,6 +46,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '菜单管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconMenu',
           },
       },
       {
@@ -55,6 +58,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '部门管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconMindMapping',
           },
       },
       {
@@ -66,6 +70,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '岗位管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconIdcard',
           },
       },
       {
@@ -77,6 +82,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '字典管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconBook',
           },
       },
       {
@@ -88,6 +94,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '参数管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconAlignCenter',
           },
       },
       {
@@ -99,6 +106,7 @@ const SYSTEM: AppRouteRecordRaw = {
               title: '通知管理',
               requiresAuth: true,
               roles: ['*'],
+              icon: 'IconNotification',
           },
       },
       {
@@ -109,7 +117,7 @@ const SYSTEM: AppRouteRecordRaw = {
               locale: 'menu.system.log',
               title: '日志管理',
               requiresAuth: true,
-              icon: 'icon-menu',
+              icon: 'IconStorage',
               order: 1,
           },
           children: [
@@ -122,6 +130,7 @@ const SYSTEM: AppRouteRecordRaw = {
                       title: '操作日志',
                       requiresAuth: true,
                       roles: ['*'],
+                      icon: 'IconSettings',
                   },
               },
               {
@@ -133,6 +142,7 @@ const SYSTEM: AppRouteRecordRaw = {
                       title: '登陆日志',
                       requiresAuth: true,
                       roles: ['*'],
+                      icon: 'IconRobotAdd',
                   },
               },
           ]

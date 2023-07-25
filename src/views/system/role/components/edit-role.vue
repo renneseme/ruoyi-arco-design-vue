@@ -4,12 +4,12 @@
       <a-row :gutter="16">
         <a-col :span="12">
           <a-form-item
-              label="角色名称" field="roleName" :rules="[{ required: true, message: '角色名称不能为空', trigger: 'blur' }]">
+              label="角色名称" field="roleName" :rules="[{ required: true, message: '角色名称不能为空', trigger: 'blur' }] as FieldRule[]">
             <a-input v-model="state.form.roleName" placeholder="请输入角色名称"/>
           </a-form-item>
         </a-col>
         <a-col :span="12">
-          <a-form-item label="权限字符" field="roleKey" :rules="[{ required: true, message: '权限字符不能为空', trigger: 'blur' }]">
+          <a-form-item label="权限字符" field="roleKey" :rules="[{ required: true, message: '权限字符不能为空', trigger: 'blur' }] as FieldRule[]">
             <a-tooltip content="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasRole('admin')`)">
               <a-input v-model="state.form.roleKey" placeholder="请输入权限字符"/>
             </a-tooltip>
@@ -17,7 +17,7 @@
         </a-col>
         <a-col :span="12">
           <a-form-item
-              label="角色顺序" field="roleSort" :rules="[{ required: true, message: '角色顺序不能为空', trigger: 'blur' }]">
+              label="角色顺序" field="roleSort" :rules="[{ required: true, message: '角色顺序不能为空', trigger: 'blur' }] as FieldRule[]">
             <a-input-number v-model="state.form.roleSort" :default-value="0" :min="0"/>
           </a-form-item>
         </a-col>
@@ -79,7 +79,7 @@
 <script lang="ts" setup>
 
 import {reactive, ref, watch} from 'vue';
-import {Form, Message} from "@arco-design/web-vue";
+import {FieldRule, Form, Message} from "@arco-design/web-vue";
 import {addRole, getRole, RoleRecord, updateRole} from "@/api/system/role";
 import {roleMenuTreeSelect, treeSelect as menuTreeSelect} from "@/api/system/menu";
 

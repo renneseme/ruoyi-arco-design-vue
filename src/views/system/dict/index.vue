@@ -151,9 +151,10 @@
 
 <script lang="ts" setup>
 import {Pagination} from "@/types/global";
-import {reactive} from "vue";
-import {delData, getDicts, listData} from "@/api/system/dict-data";
+import {computed, reactive} from "vue";
+import {delData, DictDataRecord, getDicts, listData} from "@/api/system/dict-data";
 import {Message, Modal} from "@arco-design/web-vue";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import useLoading from "@/hooks/loading";
 import EditDictData from "./components/edit-dict-data.vue";
 import DictTypeList from "./components/list-dict-type.vue";
@@ -178,7 +179,7 @@ const state = reactive({
   // 列表数据
   dictDataList: [],
   // 字典
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
   // 选中行ID
   currentId: '',
   // 字典类型ID
@@ -186,7 +187,7 @@ const state = reactive({
   // 显示编辑页面
   editVisible: false,
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '字典编码',
       dataIndex: 'dictCode',
@@ -236,7 +237,7 @@ const state = reactive({
       fixed: 'right',
       width: 200,
     },
-  ],
+  ]),
 });
 
 // 初始化字典

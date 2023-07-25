@@ -37,7 +37,7 @@
 
 <script lang="ts" setup>
 import {computed, reactive, ref, watch} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {Form, Message} from "@arco-design/web-vue";
 import {addType, getType, updateType} from "@/api/system/dict-type";
 
@@ -53,7 +53,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 
 const state = reactive({
@@ -74,7 +74,7 @@ const state = reactive({
       {required: true, message: "字典类型不能为空", trigger: "blur"}
     ]
   },
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
 });
 
 // 初始化字典

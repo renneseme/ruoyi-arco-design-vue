@@ -134,11 +134,12 @@
 <script lang="ts" setup>
 // 定义页面加载中效果变量
 import useLoading from "@/hooks/loading";
-import {reactive} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {computed, reactive} from "vue";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {delPost, listPost, PostRecord} from "@/api/system/post";
 import {Message, Modal} from "@arco-design/web-vue";
 import {Pagination} from "@/types/global";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import EditPost from "./components/edit-post.vue";
 
 const {loading, setLoading} = useLoading(true);
@@ -161,13 +162,13 @@ const state = reactive({
   // 列表数据
   postList: [],
   // 字典
-  statusOptions: [],
+  statusOptions: [] as DictDataRecord[],
   // 选中行ID
   currentId: 0,
   // 显示编辑页面
   editVisible: false,
   // 列表显示列
-  columns: [
+  columns: computed<TableColumnData[]>(() => [
     {
       title: '岗位编号',
       dataIndex: 'postId',
@@ -211,7 +212,7 @@ const state = reactive({
       fixed: 'right',
       width: 200,
     },
-  ],
+  ]),
 });
 
 // 初始化字典

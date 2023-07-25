@@ -30,8 +30,7 @@
               label="cron表达式" field="cronExpression" tooltip="Bean调用示例：ryTask.ryParams('ry')
           Class类调用示例：com.ruoyi.quartz.task.RyTask.ryParams('ry')
           参数说明：支持字符串，布尔类型，长整型，浮点型，整型">
-            <a-input v-model="state.form.cronExpression"></a-input>
-            <cron-input v-if="open" v-model="state.form.cronExpression"></cron-input>
+            <cron-input  v-model="state.form.cronExpression"></cron-input>
           </a-form-item>
         </a-col>
         <a-col :span="12">
@@ -71,10 +70,10 @@
 
 <script lang="ts" setup>
 import {computed, reactive, ref, watch} from "vue";
-import {getDicts} from "@/api/system/dict-data";
+import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {Form, Message} from "@arco-design/web-vue";
 import {addJob, getJob, updateJob} from "@/api/monitor/job";
-import CronInput from "@dangojs/vue3-corn";
+import CronInput from "@dangojs/vue3-cron";
 
 const props = defineProps({
   visible: {
@@ -88,7 +87,7 @@ const props = defineProps({
 });
 
 const open = computed(() => {
-  return props.visible;
+  return !!props.visible;
 });
 
 const state = reactive({
@@ -115,8 +114,8 @@ const state = reactive({
       {required: true, message: "cron执行表达式不能为空", trigger: "blur"}
     ]
   },
-  jobGroupOptions: [],
-  jobStatusOptions: [],
+  jobGroupOptions: [] as DictDataRecord[],
+  jobStatusOptions: [] as DictDataRecord[],
 });
 
 // 初始化字典
