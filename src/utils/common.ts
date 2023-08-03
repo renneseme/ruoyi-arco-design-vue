@@ -101,3 +101,67 @@ export function selectDictLabels(dictOptions: Array<any>, value: string | Array<
     }
     return actions.join('');
 }
+
+export interface TreeNode {
+    id: any;
+    parentId: any;
+    childrenList: TreeNode[];
+    [key: string]: any;
+}
+
+/**
+ * 构造树型结构数据
+ * @param {*} data 数据源
+ * @param {*} id id字段 默认 'id'
+ * @param {*} parentId 父节点字段 默认 'parentId'
+ * @param {*} children 孩子节点字段 默认 'children'
+ */
+export function handleTree(
+    data: any[],
+    id?: string,
+    parentId?: string,
+    children?: string
+): TreeNode[] {
+    const config: {
+        id: string;
+        parentId: string;
+        childrenList: string;
+    } = {
+        id: id || 'id',
+        parentId: parentId || 'parentId',
+        childrenList: children || 'children',
+    };
+    const childrenListMap: { [key: string]: TreeNode[] } = {};
+    const nodeIds: { [key: string]: TreeNode } = {};
+    const tree: TreeNode[] = [];
+    data.forEach((d) => {
+        const p = d[config.parentId];
+        if (childrenListMap[p] == null) {
+            childrenListMap[p] = [];
+        }
+        nodeIds[d[config.id]] = d;
+        childrenListMap[p].push(d);
+    })
+    data.forEach((d) => {
+        const p = d[config.parentId];
+        if (nodeIds[p] == null) {
+            tree.push(d);
+        }
+    })
+
+    function adaptToChildrenList(o: TreeNode) {
+        if (childrenListMap[o[config.id]] !== null) {
+            o[config.childrenList] = childrenListMap[o[config.id]];
+        }
+        if (o[config.childrenList]) {
+            o[config.childrenList].forEach((c: any) => {
+                adaptToChildrenList(c);
+            });
+        }
+    }
+    tree.forEach(t => {
+        adaptToChildrenList(t)
+    })
+
+    return tree;
+}
