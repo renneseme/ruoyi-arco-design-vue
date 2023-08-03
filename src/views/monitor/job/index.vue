@@ -201,10 +201,10 @@ import {DictDataRecord, getDicts} from "@/api/system/dict-data";
 import {changeJobStatus, delJob, JobRecord, listJob, runJob} from "@/api/monitor/job";
 import {Message, Modal} from "@arco-design/web-vue";
 import {useRouter} from "vue-router";
+import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 import DictTag from "@/components/dict-tag/index.vue";
 import EditJob from "./components/edit-job.vue";
 import ViewJob from "./components/view-job.vue";
-import {TableColumnData} from "@arco-design/web-vue/es/table/interface";
 
 const basePagination: Pagination = {
   current: 1,
