@@ -6,21 +6,19 @@
       @change="searchType"
       @search="searchType"
   />
-  <a-list :max-height="680" size="small" :scrollbar="true" @reach-bottom="onPageChange(state.queryParams.pageNum)">
-    <template #header>
-      <a-space align="center" size="small" direction="horizontal" fill>
-        <a-button v-permission="['system:dict:add']" type="primary" @click="handleAdd">
+  <a-list :max-height="800" size="small" :scrollbar="true" @reach-bottom="onPageChange(state.queryParams.pageNum)">
+    <a-list-item>
+      <div><span style="font-size: 16px; color: #165dff">字典类型</span></div>
+      <template #extra>
+        <a-divider direction="vertical"/>
+        <a-button size="mini" v-permission="['system:dict:add']" type="primary" @click="handleAdd">
           <template #icon>
             <icon-plus/>
           </template>
           新建
         </a-button>
-        <template #split>
-          <a-divider direction="vertical"/>
-        </template>
-        <a-typography-title :heading="6">字典类型</a-typography-title>
-      </a-space>
-    </template>
+      </template>
+    </a-list-item>
     <template #scroll-loading>
       <div v-if="state.bottom">No more data</div>
     </template>
@@ -31,7 +29,12 @@
         <a-tag v-else color="gray">未知</a-tag>
       </template>
       <a-dropdown trigger="contextMenu" :style="{display:'block'}">
-        <div @click="handleDictTypeClick(type)">{{ type.dictName + ' - ' + type.dictType }}</div>
+        <div @click="handleDictTypeClick(type)">
+          <a-row>
+            <a-col :span="12">{{ type.dictName }}</a-col>
+            <a-col :span="12">{{ type.dictType }}</a-col>
+          </a-row>
+        </div>
         <template #content>
           <a-doption>
             <a-button v-permission="['system:dict:edit']" type="text" size="mini" @click="handleUpdate(type)">

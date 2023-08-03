@@ -120,8 +120,9 @@
             <template #optional="{ record }">
               <a-space>
                 <a-button-group>
-                  <a-button v-permission="['system:dict:edit']" type="text" size="mini"
-                            @click="handleUpdate(record.dictCode)">
+                  <a-button
+                      v-permission="['system:dict:edit']" type="text" size="mini"
+                      @click="handleUpdate(record.dictCode)">
                     <template #icon>
                       <icon-edit/>
                     </template>
@@ -198,13 +199,17 @@ const state = reactive({
       title: '字典标签',
       dataIndex: 'dictLabel',
       slotName: 'dictLabel',
-      width: 100,
+      ellipsis: true,
+      tooltip: true,
+      width: 200,
     },
     {
       title: '字典键值',
       dataIndex: 'dictValue',
       slotName: 'dictValue',
-      width: 100,
+      ellipsis: true,
+      tooltip: true,
+      width: 150,
     },
     {
       title: '字典排序',
@@ -222,13 +227,13 @@ const state = reactive({
       title: '备注',
       dataIndex: 'remark',
       slotName: 'remark',
-      width: 200,
+      width: 150,
     },
     {
       title: '创建时间',
       dataIndex: 'createTime',
       slotName: 'createTime',
-      width: 200,
+      width: 180,
     },
     {
       title: '操作',
