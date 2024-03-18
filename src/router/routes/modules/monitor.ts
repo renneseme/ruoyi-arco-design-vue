@@ -75,7 +75,7 @@ const monitor: AppRouteRecordRaw = {
         },
         {
             path: 'cache-data',
-            name: 'CacheList',
+            name: 'CacheData',
             component: () => import('@/views/monitor/cache/data/index.vue'),
             meta: {
                 locale: 'menu.monitor.cache-data',
