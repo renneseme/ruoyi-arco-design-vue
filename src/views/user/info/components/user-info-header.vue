@@ -34,8 +34,9 @@
 
 <script lang="ts" setup>
 import {useUserStore} from '@/store';
+import {UserAction} from "@/store/modules/user/types";
 
-const userInfo = useUserStore();
+const userInfo: UserAction = useUserStore();
 </script>
 
 <style scoped lang="less">

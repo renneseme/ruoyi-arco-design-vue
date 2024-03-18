@@ -72,7 +72,7 @@
           <a-checkbox
               checked="rememberPassword"
               :model-value="loginConfig.rememberPassword"
-              @change="setRememberPassword;"
+              @change="setRememberPassword"
           >
             {{ '记住密码' }}
           </a-checkbox>
