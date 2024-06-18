@@ -34,13 +34,7 @@
 2. 安装
 
    ```shell
-   git clone git@gitee.com:renneseme/ruoyi-arco-design-vue.git
-   ```
-
-   或
-
-   ```shell
-   git clone git@gitee.com:renneseme/ruoyi-arco-design-vue.git
+   git clone https://gitee.com/renneseme/ruoyi-arco-design-vue.git
    ```
 
 3. 本地开发
